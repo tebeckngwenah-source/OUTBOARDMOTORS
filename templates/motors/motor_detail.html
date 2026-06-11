@@ -1,0 +1,543 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ motor.brand.name }} {{ motor.model_name }} {{ motor.horsepower }}HP | OutboardMotors and Engines{% endblock %}
+
+{% block meta_description %}
+  Buy the {{ motor.brand.name }} {{ motor.model_name }} {{ motor.horsepower }}HP outboard motor. {{ motor.get_condition_display }} motor, {{ motor.shaft_display }} shaft, {{ motor.get_steering_display }}. Price: ${{ motor.price }}. {{ motor.warranty }}.
+{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb -->
+<div style="background:#f8fafc; border-bottom:1px solid #e2e8f0; padding:0.85rem 0;">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'pages:home' %}" class="breadcrumb-item">Home</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" class="breadcrumb-sep"><polyline points="9 18 15 12 9 6"/></svg>
+      <a href="{% url 'motors:motor_list' %}" class="breadcrumb-item">All Motors</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" class="breadcrumb-sep"><polyline points="9 18 15 12 9 6"/></svg>
+      <a href="{% url 'motors:motor_list' %}?brand={{ motor.brand.slug }}" class="breadcrumb-item">{{ motor.brand.name }}</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" class="breadcrumb-sep"><polyline points="9 18 15 12 9 6"/></svg>
+      <span class="breadcrumb-current">{{ motor.model_name }} {{ motor.horsepower }}HP</span>
+    </nav>
+  </div>
+</div>
+
+<!-- Main Product Section -->
+<div class="container" style="padding-top:2.5rem; padding-bottom:4rem;">
+  <div class="product-detail-layout">
+
+    <!-- ============================================
+         LEFT: IMAGE GALLERY
+         ============================================ -->
+    <div>
+
+      <!-- Main Image - clicking opens full size -->
+      <div class="product-image-main" id="main-image-container">
+        {% if motor.main_image %}
+          <a href="{{ motor.main_image.image.url }}"
+             target="_blank"
+             rel="noopener noreferrer"
+             id="main-image-link"
+             title="Click to view full size image"
+             aria-label="View full size image of {{ motor.brand.name }} {{ motor.model_name }}">
+            <img
+              id="main-product-image"
+              src="{{ motor.main_image.image.url }}"
+              alt="{{ motor.main_image.alt_text|default:motor.model_name }}"
+              style="width:100%; height:100%; object-fit:cover; transition:opacity 0.15s ease;"
+            />
+          </a>
+        {% else %}
+          <div class="no-image-placeholder" style="height:400px;">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linecap="round">
+              <circle cx="12" cy="5" r="3"/>
+              <line x1="12" y1="22" x2="12" y2="8"/>
+              <path d="M5 12H2a10 10 0 0020 0h-3"/>
+            </svg>
+            <span style="color:#94a3b8; font-size:0.9rem; margin-top:1rem;">No image available</span>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Thumbnail Gallery -->
+      {% if all_images.count > 1 %}
+        <div class="product-image-thumbs" style="margin-top:0.75rem;">
+          {% for img in all_images %}
+            <div class="thumb-item {% if forloop.first %}active{% endif %}"
+                 data-src="{{ img.image.url }}"
+                 data-fullsrc="{{ img.image.url }}"
+                 data-alt="{{ img.alt_text|default:motor.model_name }}"
+                 role="button"
+                 tabindex="0"
+                 aria-label="View image {{ forloop.counter }}"
+                 title="View image {{ forloop.counter }}">
+              <img src="{{ img.image.url }}"
+                   alt="{{ img.alt_text|default:motor.model_name }}"
+                   loading="lazy" />
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- Trust signals under image -->
+      <div class="trust-grid-2x2" style="margin-top:1.25rem;">
+
+        <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:0.85rem; display:flex; align-items:center; gap:0.6rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:#065f46;">{{ motor.warranty }}</div>
+            <div style="font-size:0.68rem; color:#059669;">Included</div>
+          </div>
+        </div>
+
+        <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:0.85rem; display:flex; align-items:center; gap:0.6rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round">
+            <rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:#1e40af;">2-5 Day Delivery</div>
+            <div style="font-size:0.68rem; color:#1d4ed8;">Ready to ship</div>
+          </div>
+        </div>
+
+        <div style="background:#fefce8; border:1px solid #fde68a; border-radius:10px; padding:0.85rem; display:flex; align-items:center; gap:0.6rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:#92400e;">Expert Inspected</div>
+            <div style="font-size:0.68rem; color:#d97706;">Ready to run</div>
+          </div>
+        </div>
+
+        <div style="background:#fdf2f8; border:1px solid #f0abfc; border-radius:10px; padding:0.85rem; display:flex; align-items:center; gap:0.6rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2" stroke-linecap="round">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 11.5 19.79 19.79 0 011.63 2.84 2 2 0 013.6 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 8.64a16 16 0 006.29 6.29l.95-.95a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:#581c87;">Expert Support</div>
+            <div style="font-size:0.68rem; color:#9333ea;">+237 683 524 844</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============================================
+         RIGHT: PRODUCT INFO
+         ============================================ -->
+    <div>
+
+      <!-- Brand + Condition -->
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem; flex-wrap:wrap;">
+        <a href="{% url 'motors:motor_list' %}?brand={{ motor.brand.slug }}"
+           style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#1d4ed8; text-decoration:none; transition:color 0.2s;"
+           onmouseover="this.style.color='#1e40af'" onmouseout="this.style.color='#1d4ed8'">
+          {{ motor.brand.name }}
+          {% if motor.brand.is_official_dealer %}
+            <span style="background:#059669; color:white; font-size:0.58rem; padding:0.1rem 0.3rem; border-radius:3px; margin-left:0.25rem;">OFFICIAL DEALER</span>
+          {% endif %}
+        </a>
+        <span style="width:4px; height:4px; background:#cbd5e1; border-radius:50%;"></span>
+        <span style="background:{% if motor.condition == 'new' %}#059669{% else %}#1d4ed8{% endif %}; color:white; font-size:0.72rem; font-weight:700; padding:0.2rem 0.55rem; border-radius:20px;">
+          {% if motor.condition == 'new' %}New{% else %}Used{% endif %}
+        </span>
+        {% if motor.is_on_sale %}
+          <span style="background:#ef4444; color:white; font-size:0.72rem; font-weight:700; padding:0.2rem 0.55rem; border-radius:20px;">
+            -{{ motor.discount_percentage }}% OFF
+          </span>
+        {% endif %}
+        {% if motor.stock_number %}
+          <span style="font-size:0.72rem; color:#94a3b8;">Stock: #{{ motor.stock_number }}</span>
+        {% endif %}
+      </div>
+
+      <!-- Product Title -->
+      <h1 style="font-size:clamp(1.4rem, 3vw, 2rem); font-weight:800; color:#0a1628; line-height:1.2; margin-bottom:1rem;">
+        {{ motor.brand.name }} {{ motor.model_name }} {{ motor.horsepower }}HP
+      </h1>
+
+      <!-- Short Description -->
+      {% if motor.short_description %}
+        <p style="font-size:0.95rem; color:#475569; line-height:1.7; margin-bottom:1.5rem;">
+          {{ motor.short_description }}
+        </p>
+      {% endif %}
+
+      <!-- Key Specs Grid -->
+      <div class="product-specs-grid" style="margin-bottom:1.5rem;">
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem; display:flex; align-items:center; gap:0.6rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <div>
+            <div style="font-size:0.68rem; color:#6b7280; font-weight:500;">Horsepower</div>
+            <div style="font-size:0.9rem; font-weight:700; color:#0a1628;">{{ motor.horsepower }} HP</div>
+          </div>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem; display:flex; align-items:center; gap:0.6rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          <div>
+            <div style="font-size:0.68rem; color:#6b7280; font-weight:500;">Shaft Length</div>
+            <div style="font-size:0.9rem; font-weight:700; color:#0a1628;">{{ motor.shaft_display }}</div>
+          </div>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem; display:flex; align-items:center; gap:0.6rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+          <div>
+            <div style="font-size:0.68rem; color:#6b7280; font-weight:500;">Steering</div>
+            <div style="font-size:0.9rem; font-weight:700; color:#0a1628;">{{ motor.get_steering_display }}</div>
+          </div>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem; display:flex; align-items:center; gap:0.6rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"><path d="M12 2a5 5 0 015 5c0 5.25-5 13-5 13S7 12.25 7 7a5 5 0 015-5z"/><circle cx="12" cy="7" r="2"/></svg>
+          <div>
+            <div style="font-size:0.68rem; color:#6b7280; font-weight:500;">Starting</div>
+            <div style="font-size:0.9rem; font-weight:700; color:#0a1628;">{{ motor.get_starting_system_display }}</div>
+          </div>
+        </div>
+
+        {% if motor.year %}
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem; display:flex; align-items:center; gap:0.6rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <div>
+              <div style="font-size:0.68rem; color:#6b7280; font-weight:500;">Year</div>
+              <div style="font-size:0.9rem; font-weight:700; color:#0a1628;">{{ motor.year }}</div>
+            </div>
+          </div>
+        {% endif %}
+
+        {% if motor.hours_used is not None and motor.condition == 'used' %}
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem; display:flex; align-items:center; gap:0.6rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div>
+              <div style="font-size:0.68rem; color:#6b7280; font-weight:500;">Hours Used</div>
+              <div style="font-size:0.9rem; font-weight:700; color:#0a1628;">{{ motor.hours_used }} hrs</div>
+            </div>
+          </div>
+        {% endif %}
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem; display:flex; align-items:center; gap:0.6rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+          <div>
+            <div style="font-size:0.68rem; color:#6b7280; font-weight:500;">Fuel Type</div>
+            <div style="font-size:0.9rem; font-weight:700; color:#0a1628;">{{ motor.get_fuel_type_display }}</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Price Section -->
+      <div style="background:linear-gradient(135deg, #f8fafc, #f1f5f9); border:2px solid #e2e8f0; border-radius:14px; padding:1.5rem; margin-bottom:1.5rem;">
+        {% if motor.is_on_sale %}
+          <div style="font-size:0.9rem; color:#6b7280; text-decoration:line-through; margin-bottom:0.25rem;">
+            Was ${{ motor.original_price|floatformat:2 }}
+          </div>
+        {% endif %}
+        <div style="display:flex; align-items:baseline; gap:0.5rem; margin-bottom:0.5rem;">
+          <span style="font-size:2.25rem; font-weight:900; color:{% if motor.is_on_sale %}#ef4444{% else %}#0a1628{% endif %}; line-height:1;">
+            ${{ motor.price|floatformat:2 }}
+          </span>
+          {% if motor.is_on_sale %}
+            <span style="font-size:1rem; font-weight:700; color:#ef4444; background:#fee2e2; padding:0.2rem 0.5rem; border-radius:5px;">
+              Save ${{ motor.original_price|floatformat:2 }}
+            </span>
+          {% endif %}
+        </div>
+        <div style="display:flex; align-items:center; gap:0.4rem; font-size:0.8rem; color:#059669; font-weight:600;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          {{ motor.warranty }} included
+        </div>
+        <div style="font-size:0.78rem; color:#94a3b8; margin-top:0.3rem;">
+          Price in US Dollars. Shipping calculated at checkout.
+        </div>
+      </div>
+
+      <!-- Order / Enquiry Buttons -->
+      <div style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1.5rem;">
+
+        <a href="{% url 'orders:add_to_cart' motor.id %}"
+           class="btn btn-primary btn-lg"
+           style="justify-content:center; width:100%; gap:0.75rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+          Order This Motor — ${{ motor.price|floatformat:2 }}
+        </a>
+
+        <a href="https://wa.me/237683524844?text=Hello!%20I%20am%20interested%20in%20the%20{{ motor.brand.name }}%20{{ motor.model_name }}%20{{ motor.horsepower }}HP%20(Stock:%20{{ motor.stock_number }}).%20Price:%20${{ motor.price }}.%20Can%20you%20give%20me%20more%20information?"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-lg"
+           style="background:#25D366; color:white; justify-content:center; width:100%; gap:0.75rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Ask a Question on WhatsApp
+        </a>
+
+        <a href="tel:+237683524844"
+           class="btn btn-secondary btn-lg"
+           style="justify-content:center; width:100%; gap:0.75rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 11.5 19.79 19.79 0 011.63 2.84 2 2 0 013.6 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 8.64a16 16 0 006.29 6.29l.95-.95a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call Us: +237 683 524 844
+        </a>
+
+      </div>
+
+      <!-- Key Features Bullet Points -->
+      {% if motor.key_features_list %}
+        <div style="background:white; border:1px solid #e2e8f0; border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
+          <h3 style="font-size:0.9rem; font-weight:700; color:#0a1628; margin-bottom:0.85rem; display:flex; align-items:center; gap:0.5rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Key Features
+          </h3>
+          <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            {% for feature in motor.key_features_list %}
+              <li style="display:flex; align-items:flex-start; gap:0.6rem; font-size:0.875rem; color:#334155; line-height:1.5;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" style="flex-shrink:0; margin-top:0.15rem;"><polyline points="20 6 9 17 4 12"/></svg>
+                {{ feature }}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+  <!-- ============================================
+       FULL SPECIFICATIONS TABLE
+       ============================================ -->
+  <div style="margin-top:3rem; border-top:2px solid #e2e8f0; padding-top:3rem;">
+    <h2 style="font-size:1.4rem; font-weight:800; color:#0a1628; margin-bottom:1.5rem; display:flex; align-items:center; gap:0.75rem;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Full Specifications
+    </h2>
+
+    <div class="specs-tables-grid">
+
+      <!-- Column 1 -->
+      <div style="background:white; border-radius:12px; border:1px solid #e2e8f0; overflow:hidden;">
+        <div style="background:#0a1628; padding:0.75rem 1rem;">
+          <h3 style="color:white; font-size:0.85rem; font-weight:700; margin:0;">General Information</h3>
+        </div>
+        <table class="specs-table" style="width:100%;">
+          <tbody>
+            <tr>
+              <td>Brand</td>
+              <td><strong>{{ motor.brand.name }}</strong></td>
+            </tr>
+            <tr>
+              <td>Model</td>
+              <td><strong>{{ motor.model_name }}</strong></td>
+            </tr>
+            <tr>
+              <td>Condition</td>
+              <td><strong>{{ motor.get_condition_display }}</strong></td>
+            </tr>
+            {% if motor.year %}
+              <tr>
+                <td>Year</td>
+                <td><strong>{{ motor.year }}</strong></td>
+              </tr>
+            {% endif %}
+            {% if motor.stock_number %}
+              <tr>
+                <td>Stock Number</td>
+                <td><strong>{{ motor.stock_number }}</strong></td>
+              </tr>
+            {% endif %}
+            <tr>
+              <td>Fuel Type</td>
+              <td><strong>{{ motor.get_fuel_type_display }}</strong></td>
+            </tr>
+            {% if motor.hours_used is not None and motor.condition == 'used' %}
+              <tr>
+                <td>Hours Used</td>
+                <td><strong>{{ motor.hours_used }} hours</strong></td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Column 2 -->
+      <div style="background:white; border-radius:12px; border:1px solid #e2e8f0; overflow:hidden;">
+        <div style="background:#0a1628; padding:0.75rem 1rem;">
+          <h3 style="color:white; font-size:0.85rem; font-weight:700; margin:0;">Technical Specifications</h3>
+        </div>
+        <table class="specs-table" style="width:100%;">
+          <tbody>
+            <tr>
+              <td>Horsepower</td>
+              <td><strong>{{ motor.horsepower }} HP</strong></td>
+            </tr>
+            <tr>
+              <td>Shaft Length</td>
+              <td><strong>{{ motor.shaft_display }}</strong></td>
+            </tr>
+            <tr>
+              <td>Steering Type</td>
+              <td><strong>{{ motor.get_steering_display }}</strong></td>
+            </tr>
+            <tr>
+              <td>Starting System</td>
+              <td><strong>{{ motor.get_starting_system_display }}</strong></td>
+            </tr>
+            {% if motor.cylinders %}
+              <tr>
+                <td>Cylinders</td>
+                <td><strong>{{ motor.cylinders }}</strong></td>
+              </tr>
+            {% endif %}
+            {% if motor.displacement_cc %}
+              <tr>
+                <td>Displacement</td>
+                <td><strong>{{ motor.displacement_cc }} cc</strong></td>
+              </tr>
+            {% endif %}
+            {% if motor.weight_kg %}
+              <tr>
+                <td>Weight</td>
+                <td><strong>{{ motor.weight_kg }} kg</strong></td>
+              </tr>
+            {% endif %}
+            <tr>
+              <td>Power Trim &amp; Tilt</td>
+              <td><strong>{% if motor.has_power_trim %}Yes{% else %}No{% endif %}</strong></td>
+            </tr>
+            <tr>
+              <td>High Thrust</td>
+              <td><strong>{% if motor.is_high_thrust %}Yes{% else %}No{% endif %}</strong></td>
+            </tr>
+            <tr>
+              <td>Alternator</td>
+              <td><strong>{% if motor.has_alternator %}Yes{% else %}No{% endif %}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Full Description -->
+  {% if motor.description %}
+    <div style="margin-top:2.5rem; background:white; border-radius:12px; border:1px solid #e2e8f0; padding:2rem;">
+      <h2 style="font-size:1.2rem; font-weight:800; color:#0a1628; margin-bottom:1rem; display:flex; align-items:center; gap:0.6rem;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        About This Motor
+      </h2>
+      <div style="color:#475569; line-height:1.8; font-size:0.925rem;">
+        {{ motor.description|linebreaks }}
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- Related Motors -->
+  {% if related_motors %}
+    <div style="margin-top:3.5rem; border-top:2px solid #e2e8f0; padding-top:3rem;">
+      <h2 style="font-size:1.3rem; font-weight:800; color:#0a1628; margin-bottom:1.5rem;">
+        Related Motors You May Like
+      </h2>
+      <div class="motors-grid" style="grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));">
+        {% for related in related_motors %}
+          <article class="motor-card">
+            <div class="motor-card-image">
+              <a href="{{ related.get_absolute_url }}">
+                {% if related.main_image %}
+                  <img src="{{ related.main_image.image.url }}"
+                       alt="{{ related.model_name }}" loading="lazy" />
+                {% else %}
+                  <div class="no-image-placeholder">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linecap="round">
+                      <circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0020 0h-3"/>
+                    </svg>
+                  </div>
+                {% endif %}
+              </a>
+              <span class="motor-card-badge {% if related.condition == 'new' %}badge-new{% else %}badge-used{% endif %}">
+                {% if related.condition == 'new' %}New{% else %}Used{% endif %}
+              </span>
+              {% if related.is_on_sale %}
+                <span class="motor-card-badge badge-sale">-{{ related.discount_percentage }}%</span>
+              {% endif %}
+            </div>
+            <div class="motor-card-body">
+              <div class="motor-card-brand">{{ related.brand.name }}</div>
+              <h3 class="motor-card-title">
+                <a href="{{ related.get_absolute_url }}" style="color:inherit;">{{ related.model_name }}</a>
+              </h3>
+              <div class="motor-card-specs">
+                <span class="spec-tag">{{ related.horsepower }} HP</span>
+                <span class="spec-tag">{{ related.shaft_display }}</span>
+              </div>
+              <div class="motor-card-price">
+                {% if related.is_on_sale %}
+                  <span class="price-original">${{ related.original_price|floatformat:2 }}</span>
+                {% endif %}
+                <span class="price-current {% if related.is_on_sale %}on-sale{% endif %}">
+                  ${{ related.price|floatformat:2 }}
+                </span>
+              </div>
+            </div>
+            <div class="motor-card-footer">
+              <a href="{{ related.get_absolute_url }}" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;">
+                View Details
+              </a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Image gallery - clicking thumbnail updates main image AND its link
+  const mainImage = document.getElementById('main-product-image');
+  const mainLink  = document.getElementById('main-image-link');
+  const thumbs    = document.querySelectorAll('.thumb-item');
+
+  if (mainImage && thumbs.length > 0) {
+    thumbs.forEach(function(thumb) {
+      thumb.addEventListener('click', function() {
+        const src     = thumb.dataset.src;
+        const fullSrc = thumb.dataset.fullsrc || src;
+        const alt     = thumb.dataset.alt || '';
+
+        // Fade transition
+        mainImage.style.opacity = '0';
+        setTimeout(function() {
+          mainImage.src = src;
+          mainImage.alt = alt;
+          if (mainLink) mainLink.href = fullSrc;
+          mainImage.style.opacity = '1';
+        }, 150);
+
+        // Update active state
+        thumbs.forEach(function(t) { t.classList.remove('active'); });
+        thumb.classList.add('active');
+      });
+
+      // Keyboard support
+      thumb.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          thumb.click();
+        }
+      });
+    });
+  }
+</script>
+{% endblock %}

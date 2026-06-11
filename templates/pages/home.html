@@ -1,0 +1,788 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}OutboardMotors and Engines | World's #1 Outboard Motor Specialist{% endblock %}
+
+{% block meta_description %}
+Find your perfect outboard motor at OutboardMotors and Engines. World's biggest selection of new and used outboard motors. Yamaha, Honda, Mercury, Suzuki and more. Fast delivery. 9.8/10 rated. Expert advice.
+{% endblock %}
+
+{% block content %}
+
+<!-- ============================================
+     HERO SECTION
+     ============================================ -->
+<section class="hero" aria-label="Hero section">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <div class="container hero-content" style="width:100%; padding-top:3rem; padding-bottom:3rem;">
+    <div class="hero-grid">
+
+      <!-- Left: Text Content -->
+      <div style="max-width:600px;">
+
+        <!-- Badge -->
+        <div style="display:inline-flex; align-items:center; gap:0.5rem; background:rgba(59,130,246,0.2); border:1px solid rgba(59,130,246,0.4); padding:0.4rem 1rem; border-radius:20px; margin-bottom:1.5rem;">
+          <span style="color:#60a5fa; font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">
+            ⚓ World's #1 Outboard Specialist
+          </span>
+        </div>
+
+        <!-- Headline -->
+        <h1 style="font-size:clamp(2rem, 5vw, 3.5rem); font-weight:900; color:white; line-height:1.1; margin-bottom:1.25rem; letter-spacing:-0.02em;">
+          Find Your Perfect<br/>
+          <span style="background:linear-gradient(135deg, #3b82f6, #06b6d4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
+            Outboard Motor!
+          </span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p style="font-size:1.1rem; color:rgba(255,255,255,0.75); line-height:1.7; margin-bottom:2rem; max-width:500px;">
+          The world's biggest selection of new and used outboard motors. From 2.5 HP to 350 HP — all major brands in stock, ready for delivery in 2 to 5 days.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2.5rem;">
+          <a href="{% url 'motors:motor_list' %}" class="btn btn-primary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+            View All Motors
+          </a>
+          <a href="{% url 'pages:contact' %}" class="btn btn-secondary btn-lg" style="color:white; border-color:rgba(255,255,255,0.3);">
+            Get Expert Advice
+          </a>
+        </div>
+
+        <!-- Mini Trust Signals -->
+        <div class="hero-trust-signals">
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <span style="font-size:1.25rem;">⭐</span>
+            <div>
+              <div style="color:white; font-weight:700; font-size:0.9rem;">9.8/10</div>
+              <div style="color:rgba(255,255,255,0.5); font-size:0.72rem;">Google Rating</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <span style="font-size:1.25rem;">🚚</span>
+            <div>
+              <div style="color:white; font-weight:700; font-size:0.9rem;">2-5 Days</div>
+              <div style="color:rgba(255,255,255,0.5); font-size:0.72rem;">Fast Delivery</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <span style="font-size:1.25rem;">🛡️</span>
+            <div>
+              <div style="color:white; font-weight:700; font-size:0.9rem;">6 Year Warranty</div>
+              <div style="color:rgba(255,255,255,0.5); font-size:0.72rem;">On new motors</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <span style="font-size:1.25rem;">📦</span>
+            <div>
+              <div style="color:white; font-weight:700; font-size:0.9rem;">{{ total_motors }}+ Motors</div>
+              <div style="color:rgba(255,255,255,0.5); font-size:0.72rem;">In Stock Now</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: HP Quick Filter Cards -->
+      <div class="hide-mobile">
+        <div style="background:rgba(255,255,255,0.05); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.15); border-radius:20px; padding:2rem;">
+          <h3 style="color:white; font-size:1rem; font-weight:700; margin-bottom:1.25rem; text-align:center;">
+            🔍 Search by Horsepower
+          </h3>
+
+          <div class="hero-hp-grid" style="margin-bottom:1.5rem;">
+
+            <a href="{% url 'motors:motor_list' %}?hp_max=10"
+               style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:0.875rem; text-align:center; display:block; transition:all 0.2s;"
+               onmouseover="this.style.background='rgba(29,78,216,0.4)'; this.style.borderColor='rgba(59,130,246,0.5)'"
+               onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.15)'">
+              <div style="font-size:1.4rem; margin-bottom:0.25rem;">🚣</div>
+              <div style="color:white; font-weight:700; font-size:0.85rem;">2.5 – 10</div>
+              <div style="color:rgba(255,255,255,0.5); font-size:0.7rem;">HP</div>
+            </a>
+
+            <a href="{% url 'motors:motor_list' %}?hp_min=10&hp_max=30"
+               style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:0.875rem; text-align:center; display:block; transition:all 0.2s;"
+               onmouseover="this.style.background='rgba(29,78,216,0.4)'; this.style.borderColor='rgba(59,130,246,0.5)'"
+               onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.15)'">
+              <div style="font-size:1.4rem; margin-bottom:0.25rem;">⛵</div>
+              <div style="color:white; font-weight:700; font-size:0.85rem;">10 – 30</div>
+              <div style="color:rgba(255,255,255,0.5); font-size:0.7rem;">HP</div>
+            </a>
+
+            <a href="{% url 'motors:motor_list' %}?hp_min=30&hp_max=60"
+               style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:0.875rem; text-align:center; display:block; transition:all 0.2s;"
+               onmouseover="this.style.background='rgba(29,78,216,0.4)'; this.style.borderColor='rgba(59,130,246,0.5)'"
+               onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.15)'">
+              <div style="font-size:1.4rem; margin-bottom:0.25rem;">🚤</div>
+              <div style="color:white; font-weight:700; font-size:0.85rem;">30 – 60</div>
+              <div style="color:rgba(255,255,255,0.5); font-size:0.7rem;">HP</div>
+            </a>
+
+            <a href="{% url 'motors:motor_list' %}?hp_min=60&hp_max=115"
+               style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:0.875rem; text-align:center; display:block; transition:all 0.2s;"
+               onmouseover="this.style.background='rgba(29,78,216,0.4)'; this.style.borderColor='rgba(59,130,246,0.5)'"
+               onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.15)'">
+              <div style="font-size:1.4rem; margin-bottom:0.25rem;">💨</div>
+              <div style="color:white; font-weight:700; font-size:0.85rem;">60 – 115</div>
+              <div style="color:rgba(255,255,255,0.5); font-size:0.7rem;">HP</div>
+            </a>
+
+            <a href="{% url 'motors:motor_list' %}?hp_min=115&hp_max=200"
+               style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:0.875rem; text-align:center; display:block; transition:all 0.2s;"
+               onmouseover="this.style.background='rgba(29,78,216,0.4)'; this.style.borderColor='rgba(59,130,246,0.5)'"
+               onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.15)'">
+              <div style="font-size:1.4rem; margin-bottom:0.25rem;">🏎️</div>
+              <div style="color:white; font-weight:700; font-size:0.85rem;">115 – 200</div>
+              <div style="color:rgba(255,255,255,0.5); font-size:0.7rem;">HP</div>
+            </a>
+
+            <a href="{% url 'motors:motor_list' %}?hp_min=200"
+               style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:0.875rem; text-align:center; display:block; transition:all 0.2s;"
+               onmouseover="this.style.background='rgba(29,78,216,0.4)'; this.style.borderColor='rgba(59,130,246,0.5)'"
+               onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.15)'">
+              <div style="font-size:1.4rem; margin-bottom:0.25rem;">🚀</div>
+              <div style="color:white; font-weight:700; font-size:0.85rem;">200+</div>
+              <div style="color:rgba(255,255,255,0.5); font-size:0.7rem;">HP</div>
+            </a>
+
+          </div>
+
+          <a href="{% url 'motors:motor_list' %}" class="btn btn-primary" style="width:100%; justify-content:center;">
+            Browse All {{ total_motors }}+ Motors
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Wave bottom decoration -->
+  <div style="position:absolute; bottom:0; left:0; right:0;" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="display:block; width:100%; height:60px;">
+      <path d="M0,60 C360,0 1080,0 1440,60 L1440,60 L0,60 Z" fill="white"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================================
+     TRUST BAR
+     ============================================ -->
+<section class="trust-bar" aria-label="Trust signals">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem;">
+
+      <div class="trust-item">
+        <div class="trust-icon">⭐</div>
+        <div>
+          <div class="trust-value">9.8 / 10</div>
+          <div class="trust-label">Google Rating · 500+ Reviews</div>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <div class="trust-icon">🛡️</div>
+        <div>
+          <div class="trust-value">6 Year Warranty</div>
+          <div class="trust-label">On all new motors</div>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <div class="trust-icon">🔧</div>
+        <div>
+          <div class="trust-value">12 Month Warranty</div>
+          <div class="trust-label">On used motors</div>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <div class="trust-icon">🚚</div>
+        <div>
+          <div class="trust-value">2-5 Day Delivery</div>
+          <div class="trust-label">Europe-wide, ready to run</div>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <div class="trust-icon">✅</div>
+        <div>
+          <div class="trust-value">Expert Inspected</div>
+          <div class="trust-label">Every motor tested before delivery</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FEATURED MOTORS SECTION
+     ============================================ -->
+<section class="section-py" aria-labelledby="featured-motors-heading">
+  <div class="container">
+
+    <!-- Section Header -->
+    <div class="section-header">
+      <span class="section-label">🔥 Hot Deals</span>
+      <h2 class="section-title" id="featured-motors-heading">Featured Outboard Motors</h2>
+      <p class="section-subtitle">
+        Handpicked motors with exceptional value. New and used motors from all major brands,
+        all inspected, warranted, and ready to ship.
+      </p>
+    </div>
+
+    <!-- Condition Tabs -->
+    <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:2.5rem; flex-wrap:wrap;">
+      <a href="{% url 'motors:motor_list' %}"
+         style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.6rem 1.25rem; background:#1d4ed8; color:white; border-radius:8px; font-weight:600; font-size:0.875rem; text-decoration:none;">
+        All Motors
+        <span style="background:rgba(255,255,255,0.25); padding:0.1rem 0.4rem; border-radius:4px; font-size:0.75rem;">{{ total_motors }}</span>
+      </a>
+      <a href="{% url 'motors:motor_list' %}?condition=new"
+         style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.6rem 1.25rem; background:white; color:#1d4ed8; border:2px solid #e2e8f0; border-radius:8px; font-weight:600; font-size:0.875rem; text-decoration:none;">
+        New
+        <span style="background:#e2e8f0; padding:0.1rem 0.4rem; border-radius:4px; font-size:0.75rem; color:#475569;">{{ new_motors_count }}</span>
+      </a>
+      <a href="{% url 'motors:motor_list' %}?condition=used"
+         style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.6rem 1.25rem; background:white; color:#1d4ed8; border:2px solid #e2e8f0; border-radius:8px; font-weight:600; font-size:0.875rem; text-decoration:none;">
+        Used
+        <span style="background:#e2e8f0; padding:0.1rem 0.4rem; border-radius:4px; font-size:0.75rem; color:#475569;">{{ used_motors_count }}</span>
+      </a>
+    </div>
+
+    <!-- Motors Grid -->
+    {% if latest_motors %}
+      <div class="motors-grid">
+        {% for motor in latest_motors %}
+          <article class="motor-card animate-on-scroll" aria-labelledby="motor-{{ motor.id }}-title">
+
+            <!-- Image -->
+            <div class="motor-card-image">
+              <a href="{{ motor.get_absolute_url }}" aria-label="View {{ motor.brand.name }} {{ motor.model_name }}">
+                {% if motor.main_image %}
+                  <img
+                    src="{{ motor.main_image.image.url }}"
+                    alt="{{ motor.main_image.alt_text|default:motor.model_name }}"
+                    loading="lazy"
+                  />
+                {% else %}
+                  <div class="no-image-placeholder">
+                    <span style="font-size:3rem;">⚓</span>
+                    <span>No image yet</span>
+                  </div>
+                {% endif %}
+              </a>
+
+              <!-- Condition Badge -->
+              <span class="motor-card-badge {% if motor.condition == 'new' %}badge-new{% else %}badge-used{% endif %}">
+                {% if motor.condition == 'new' %}New{% else %}Used{% endif %}
+              </span>
+
+              <!-- Sale Badge -->
+              {% if motor.is_on_sale %}
+                <span class="motor-card-badge badge-sale">
+                  -{{ motor.discount_percentage }}%
+                </span>
+              {% endif %}
+            </div>
+
+            <!-- Body -->
+            <div class="motor-card-body">
+              <div class="motor-card-brand">{{ motor.brand.name }}</div>
+              <h3 class="motor-card-title" id="motor-{{ motor.id }}-title">
+                <a href="{{ motor.get_absolute_url }}" style="color:inherit;">
+                  {{ motor.model_name }}
+                </a>
+              </h3>
+
+              <!-- Specs Tags -->
+              <div class="motor-card-specs">
+                <span class="spec-tag">
+                  ⚡ {{ motor.horsepower }} HP
+                </span>
+                <span class="spec-tag">
+                  📏 {{ motor.get_shaft_length_display }}
+                </span>
+                <span class="spec-tag">
+                  {% if motor.steering == 'tiller' %}🎯{% else %}🎛️{% endif %}
+                  {{ motor.get_steering_display }}
+                </span>
+                {% if motor.year %}
+                  <span class="spec-tag">📅 {{ motor.year }}</span>
+                {% endif %}
+                {% if motor.has_power_trim %}
+                  <span class="spec-tag" style="background:#dbeafe; color:#1d4ed8;">⚡ Power Trim</span>
+                {% endif %}
+              </div>
+
+              <!-- Price -->
+              <div class="motor-card-price">
+                {% if motor.is_on_sale %}
+                  <span class="price-original">${{ motor.original_price|floatformat:2 }}</span>
+                {% endif %}
+                <span class="price-current {% if motor.is_on_sale %}on-sale{% endif %}">
+                  ${{ motor.price|floatformat:2 }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="motor-card-footer">
+              <a href="{{ motor.get_absolute_url }}" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;">
+                View Details
+              </a>
+              <a href="https://wa.me/237683524844?text=Hello!%20I%20am%20interested%20in%20the%20{{ motor.brand.name }}%20{{ motor.model_name }}%20{{ motor.horsepower }}HP"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="btn btn-sm"
+                 style="background:#25D366; color:white;"
+                 title="Ask on WhatsApp"
+                 aria-label="Ask about this motor on WhatsApp">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+              </a>
+            </div>
+
+          </article>
+        {% endfor %}
+      </div>
+
+      <!-- View All CTA -->
+      <div style="text-align:center; margin-top:3rem;">
+        <a href="{% url 'motors:motor_list' %}" class="btn btn-primary btn-lg">
+          View All {{ total_motors }}+ Motors
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+    {% else %}
+      <!-- Empty State -->
+      <div style="text-align:center; padding:4rem 2rem; background:#f8fafc; border-radius:16px; border:2px dashed #e2e8f0;">
+        <div style="font-size:4rem; margin-bottom:1rem;">⚓</div>
+        <h3 style="font-size:1.25rem; color:#0a1628; margin-bottom:0.5rem;">Motors Coming Soon</h3>
+        <p style="color:#475569; margin-bottom:1.5rem;">We are adding our inventory. Check back soon or contact us directly.</p>
+        <a href="{% url 'pages:contact' %}" class="btn btn-primary">Contact Us</a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- ============================================
+     HP QUICK FILTER SECTION
+     ============================================ -->
+<section style="background:#f8fafc; padding:4rem 0;" aria-labelledby="hp-section-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">🔍 Quick Filter</span>
+      <h2 class="section-title" id="hp-section-heading">Find by Horsepower</h2>
+      <p class="section-subtitle">Select the power range that suits your boat</p>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem; margin-bottom:3rem;">
+      <a href="{% url 'motors:motor_list' %}?hp_max=10" class="hp-pill">2.5 – 10 HP</a>
+      <a href="{% url 'motors:motor_list' %}?hp_min=10&hp_max=30" class="hp-pill">10 – 30 HP</a>
+      <a href="{% url 'motors:motor_list' %}?hp_min=30&hp_max=60" class="hp-pill">30 – 60 HP</a>
+      <a href="{% url 'motors:motor_list' %}?hp_min=60&hp_max=115" class="hp-pill">60 – 115 HP</a>
+      <a href="{% url 'motors:motor_list' %}?hp_min=115&hp_max=200" class="hp-pill">115 – 200 HP</a>
+      <a href="{% url 'motors:motor_list' %}?hp_min=200" class="hp-pill">200 – 350 HP</a>
+      <a href="{% url 'motors:motor_list' %}" class="hp-pill" style="background:#0a1628; color:white; border-color:#0a1628;">All Powers</a>
+    </div>
+
+    <!-- HP Explanation Cards -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:1.5rem;">
+
+      <div style="background:white; border-radius:12px; padding:1.5rem; border:1px solid #e2e8f0; box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+        <div style="font-size:2rem; margin-bottom:0.75rem;">🚣</div>
+        <h3 style="font-size:0.95rem; font-weight:700; color:#0a1628; margin-bottom:0.5rem;">Small Boats (2.5 – 10 HP)</h3>
+        <p style="font-size:0.825rem; color:#475569; line-height:1.6;">Perfect for dinghies, canoes, and small fishing boats. Lightweight and fuel-efficient.</p>
+      </div>
+
+      <div style="background:white; border-radius:12px; padding:1.5rem; border:1px solid #e2e8f0; box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+        <div style="font-size:2rem; margin-bottom:0.75rem;">⛵</div>
+        <h3 style="font-size:0.95rem; font-weight:700; color:#0a1628; margin-bottom:0.5rem;">Mid-Range (10 – 60 HP)</h3>
+        <p style="font-size:0.825rem; color:#475569; line-height:1.6;">Ideal for aluminum boats, inflatable RIBs, and day cruisers. Most popular range.</p>
+      </div>
+
+      <div style="background:white; border-radius:12px; padding:1.5rem; border:1px solid #e2e8f0; box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+        <div style="font-size:2rem; margin-bottom:0.75rem;">🚤</div>
+        <h3 style="font-size:0.95rem; font-weight:700; color:#0a1628; margin-bottom:0.5rem;">Powerful (60 – 200 HP)</h3>
+        <p style="font-size:0.825rem; color:#475569; line-height:1.6;">For larger boats, water skiing, wake boarding. Excellent performance and speed.</p>
+      </div>
+
+      <div style="background:white; border-radius:12px; padding:1.5rem; border:1px solid #e2e8f0; box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+        <div style="font-size:2rem; margin-bottom:0.75rem;">🏎️</div>
+        <h3 style="font-size:0.95rem; font-weight:700; color:#0a1628; margin-bottom:0.5rem;">High Performance (200 – 350 HP)</h3>
+        <p style="font-size:0.825rem; color:#475569; line-height:1.6;">Professional grade power for large offshore boats and high-speed applications.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     BUYING A USED MOTOR SECTION
+     ============================================ -->
+<section class="section-py" aria-labelledby="used-motors-heading">
+  <div class="container">
+    <div class="two-col-grid" style="gap:4rem;">
+
+      <!-- Left: Visual Card -->
+      <div class="animate-on-scroll">
+        <div style="background:linear-gradient(135deg, #0a1628, #1e3a8a); border-radius:20px; padding:3rem; text-align:center; color:white;">
+          <div style="font-size:5rem; margin-bottom:1rem;">🔧</div>
+          <h3 style="font-size:1.5rem; font-weight:800; margin-bottom:0.5rem;">Quality Assured</h3>
+          <p style="color:rgba(255,255,255,0.7); font-size:0.9rem; line-height:1.6;">
+            Every used motor is professionally inspected, tested, and certified before delivery
+          </p>
+
+          <!-- Stats Grid -->
+          <div class="stats-grid-2x2" style="margin-top:2rem;">
+            <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:1rem;">
+              <div style="font-size:1.75rem; font-weight:800; color:#06b6d4;">{{ used_motors_count }}+</div>
+              <div style="color:rgba(255,255,255,0.6); font-size:0.75rem;">Used Motors</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:1rem;">
+              <div style="font-size:1.75rem; font-weight:800; color:#10b981;">12 Mo.</div>
+              <div style="color:rgba(255,255,255,0.6); font-size:0.75rem;">Warranty</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:1rem;">
+              <div style="font-size:1.75rem; font-weight:800; color:#f59e0b;">100%</div>
+              <div style="color:rgba(255,255,255,0.6); font-size:0.75rem;">Inspected</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:1rem;">
+              <div style="font-size:1.75rem; font-weight:800; color:#a78bfa;">Ready</div>
+              <div style="color:rgba(255,255,255,0.6); font-size:0.75rem;">To Run</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Content -->
+      <div class="animate-on-scroll">
+        <span class="section-label">💡 Why Choose Used?</span>
+        <h2 class="section-title" id="used-motors-heading" style="text-align:left; margin-top:0.75rem;">
+          Buy a Used Outboard Motor with Confidence
+        </h2>
+        <p style="color:#475569; line-height:1.7; margin-bottom:1.25rem;">
+          Buying a used outboard motor can be one of the smartest decisions for your boating budget, but only when you buy from a trusted specialist. At OutboardMotors and Engines, every pre-owned motor is:
+        </p>
+
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1.75rem; padding:0;">
+          <li style="display:flex; align-items:flex-start; gap:0.75rem; font-size:0.9rem; color:#334155;">
+            <span style="width:22px; height:22px; background:#059669; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:0.1rem; font-size:0.7rem; color:white; font-weight:700;">✓</span>
+            Fully inspected by our certified technicians
+          </li>
+          <li style="display:flex; align-items:flex-start; gap:0.75rem; font-size:0.9rem; color:#334155;">
+            <span style="width:22px; height:22px; background:#059669; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:0.1rem; font-size:0.7rem; color:white; font-weight:700;">✓</span>
+            Compression-tested and performance verified
+          </li>
+          <li style="display:flex; align-items:flex-start; gap:0.75rem; font-size:0.9rem; color:#334155;">
+            <span style="width:22px; height:22px; background:#059669; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:0.1rem; font-size:0.7rem; color:white; font-weight:700;">✓</span>
+            Cleaned, serviced, and ready to run
+          </li>
+          <li style="display:flex; align-items:flex-start; gap:0.75rem; font-size:0.9rem; color:#334155;">
+            <span style="width:22px; height:22px; background:#059669; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:0.1rem; font-size:0.7rem; color:white; font-weight:700;">✓</span>
+            Delivered with 12-month warranty
+          </li>
+          <li style="display:flex; align-items:flex-start; gap:0.75rem; font-size:0.9rem; color:#334155;">
+            <span style="width:22px; height:22px; background:#059669; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:0.1rem; font-size:0.7rem; color:white; font-weight:700;">✓</span>
+            Photographed thoroughly, what you see is what you get
+          </li>
+        </ul>
+
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <a href="{% url 'motors:motor_list' %}?condition=used" class="btn btn-primary">
+            Browse Used Motors
+          </a>
+          <a href="{% url 'pages:contact' %}" class="btn btn-secondary">
+            Ask an Expert
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     BRANDS SHOWCASE
+     ============================================ -->
+<section style="background:#f8fafc; padding:4rem 0;" aria-labelledby="brands-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">🏷️ Our Brands</span>
+      <h2 class="section-title" id="brands-heading">All Major Brands in Stock</h2>
+      <p class="section-subtitle">
+        We stock motors from the world's leading manufacturers.
+        Authorized dealer for Yamaha and other top brands.
+      </p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:1rem;">
+
+      {% if brands %}
+        {% for brand in brands %}
+          <a href="{% url 'motors:motor_list' %}?brand={{ brand.slug }}"
+             style="background:white; border:2px solid #e2e8f0; border-radius:12px; padding:1.25rem 1rem; text-align:center; transition:all 0.25s; display:block; position:relative; text-decoration:none;"
+             onmouseover="this.style.borderColor='#1d4ed8'; this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.1)'"
+             onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform='translateY(0)'; this.style.boxShadow='none'"
+             aria-label="{{ brand.name }} outboard motors">
+
+            {% if brand.is_official_dealer %}
+              <span style="position:absolute; top:0.4rem; right:0.4rem; background:#f59e0b; color:white; font-size:0.55rem; font-weight:800; padding:0.1rem 0.3rem; border-radius:3px; text-transform:uppercase; letter-spacing:0.05em;">
+                DEALER
+              </span>
+            {% endif %}
+
+            {% if brand.logo %}
+              <img src="{{ brand.logo.url }}" alt="{{ brand.name }} logo"
+                   style="height:40px; margin:0 auto 0.75rem; object-fit:contain;" loading="lazy" />
+            {% else %}
+              <div style="font-size:2rem; margin-bottom:0.5rem;">⚓</div>
+            {% endif %}
+
+            <div style="font-weight:700; color:#0a1628; font-size:0.85rem;">{{ brand.name }}</div>
+            <div style="color:#475569; font-size:0.72rem; margin-top:0.2rem;">View motors</div>
+          </a>
+        {% endfor %}
+
+      {% else %}
+        <!-- Fallback brands when none added via admin yet -->
+        <div style="background:white; border:2px solid #e2e8f0; border-radius:12px; padding:1.25rem 1rem; text-align:center;">
+          <div style="font-size:2rem; margin-bottom:0.5rem;">⚓</div>
+          <div style="font-weight:700; color:#0a1628; font-size:0.85rem;">Yamaha</div>
+        </div>
+        <div style="background:white; border:2px solid #e2e8f0; border-radius:12px; padding:1.25rem 1rem; text-align:center;">
+          <div style="font-size:2rem; margin-bottom:0.5rem;">⚓</div>
+          <div style="font-weight:700; color:#0a1628; font-size:0.85rem;">Honda</div>
+        </div>
+        <div style="background:white; border:2px solid #e2e8f0; border-radius:12px; padding:1.25rem 1rem; text-align:center;">
+          <div style="font-size:2rem; margin-bottom:0.5rem;">⚓</div>
+          <div style="font-weight:700; color:#0a1628; font-size:0.85rem;">Mercury</div>
+        </div>
+        <div style="background:white; border:2px solid #e2e8f0; border-radius:12px; padding:1.25rem 1rem; text-align:center;">
+          <div style="font-size:2rem; margin-bottom:0.5rem;">⚓</div>
+          <div style="font-weight:700; color:#0a1628; font-size:0.85rem;">Suzuki</div>
+        </div>
+        <div style="background:white; border:2px solid #e2e8f0; border-radius:12px; padding:1.25rem 1rem; text-align:center;">
+          <div style="font-size:2rem; margin-bottom:0.5rem;">⚓</div>
+          <div style="font-weight:700; color:#0a1628; font-size:0.85rem;">Tohatsu</div>
+        </div>
+        <div style="background:white; border:2px solid #e2e8f0; border-radius:12px; padding:1.25rem 1rem; text-align:center;">
+          <div style="font-size:2rem; margin-bottom:0.5rem;">⚓</div>
+          <div style="font-weight:700; color:#0a1628; font-size:0.85rem;">Evinrude</div>
+        </div>
+        <div style="background:white; border:2px solid #e2e8f0; border-radius:12px; padding:1.25rem 1rem; text-align:center;">
+          <div style="font-size:2rem; margin-bottom:0.5rem;">⚓</div>
+          <div style="font-weight:700; color:#0a1628; font-size:0.85rem;">Mariner</div>
+        </div>
+        <div style="background:white; border:2px solid #e2e8f0; border-radius:12px; padding:1.25rem 1rem; text-align:center;">
+          <div style="font-size:2rem; margin-bottom:0.5rem;">⚓</div>
+          <div style="font-weight:700; color:#0a1628; font-size:0.85rem;">Johnson</div>
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SHAFT LENGTH GUIDE
+     ============================================ -->
+<section class="section-py" aria-labelledby="shaft-guide-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">📏 Buying Guide</span>
+      <h2 class="section-title" id="shaft-guide-heading">Choose the Right Shaft Length</h2>
+      <p class="section-subtitle">
+        The shaft length must match your boat's transom height. Here is how to choose correctly.
+      </p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; margin-bottom:2.5rem;">
+
+      <!-- Short Shaft -->
+      <div style="background:white; border-radius:16px; padding:2rem; border:2px solid #e2e8f0; box-shadow:0 4px 15px rgba(0,0,0,0.05); transition:all 0.3s;"
+           onmouseover="this.style.borderColor='#1d4ed8'; this.style.transform='translateY(-4px)'"
+           onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform='translateY(0)'">
+        <div style="width:50px; height:50px; background:#dbeafe; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:1rem;">📏</div>
+        <h3 style="font-size:1.1rem; font-weight:800; color:#0a1628; margin-bottom:0.25rem;">Short Shaft</h3>
+        <div style="font-size:0.85rem; font-weight:600; color:#1d4ed8; margin-bottom:0.75rem;">15 inch / 38cm</div>
+        <p style="font-size:0.875rem; color:#475569; line-height:1.6; margin-bottom:1rem;">
+          For boats with a transom height of approximately 38 to 43 cm.
+          Common on small fishing boats, dinghies, and some inflatables.
+        </p>
+        <a href="{% url 'motors:motor_list' %}?shaft=short" class="btn btn-secondary btn-sm">
+          Browse Short Shaft
+        </a>
+      </div>
+
+      <!-- Long Shaft -->
+      <div style="background:white; border-radius:16px; padding:2rem; border:2px solid #1d4ed8; box-shadow:0 8px 25px rgba(29,78,216,0.15);">
+        <div style="width:50px; height:50px; background:#1d4ed8; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:1rem;">📐</div>
+        <div style="display:inline-block; background:#dbeafe; color:#1d4ed8; font-size:0.7rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:4px; margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:0.05em;">Most Popular</div>
+        <h3 style="font-size:1.1rem; font-weight:800; color:#0a1628; margin-bottom:0.25rem;">Long Shaft</h3>
+        <div style="font-size:0.85rem; font-weight:600; color:#1d4ed8; margin-bottom:0.75rem;">20 inch / 51cm</div>
+        <p style="font-size:0.875rem; color:#475569; line-height:1.6; margin-bottom:1rem;">
+          For boats with a transom height of approximately 51 to 56 cm.
+          The most common size, fits the majority of modern motorboats.
+        </p>
+        <a href="{% url 'motors:motor_list' %}?shaft=long" class="btn btn-primary btn-sm">
+          Browse Long Shaft
+        </a>
+      </div>
+
+      <!-- Extra Long Shaft -->
+      <div style="background:white; border-radius:16px; padding:2rem; border:2px solid #e2e8f0; box-shadow:0 4px 15px rgba(0,0,0,0.05); transition:all 0.3s;"
+           onmouseover="this.style.borderColor='#1d4ed8'; this.style.transform='translateY(-4px)'"
+           onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform='translateY(0)'">
+        <div style="width:50px; height:50px; background:#dcfce7; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:1rem;">📊</div>
+        <h3 style="font-size:1.1rem; font-weight:800; color:#0a1628; margin-bottom:0.25rem;">Extra Long Shaft</h3>
+        <div style="font-size:0.85rem; font-weight:600; color:#059669; margin-bottom:0.75rem;">25 inch / 63cm</div>
+        <p style="font-size:0.875rem; color:#475569; line-height:1.6; margin-bottom:1rem;">
+          For boats with a transom height of approximately 63 to 67 cm.
+          Used on larger, deeper boats and some offshore vessels.
+        </p>
+        <a href="{% url 'motors:motor_list' %}?shaft=extra_long" class="btn btn-secondary btn-sm">
+          Browse Extra Long
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Pro Tip -->
+    <div style="background:linear-gradient(135deg, #eff6ff, #dbeafe); border:1px solid #93c5fd; border-radius:12px; padding:1.5rem; display:flex; gap:1rem; align-items:flex-start;">
+      <span style="font-size:1.5rem; flex-shrink:0;">💡</span>
+      <div>
+        <strong style="color:#1e40af; font-size:0.9rem;">Pro Tip: </strong>
+        <span style="color:#1e3a8a; font-size:0.875rem; line-height:1.6;">
+          Not sure which shaft length you need? Measure your transom height from the top of the transom to the bottom of the hull.
+          Still unsure?
+          <a href="{% url 'pages:contact' %}" style="color:#1d4ed8; font-weight:700; text-decoration:underline;">Contact our experts</a>
+          — we are happy to help you choose the perfect motor!
+        </span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================
+     BLOG / NEWS AND TIPS SECTION
+     ============================================ -->
+{% if blog_posts %}
+<section style="background:#f8fafc; padding:4rem 0;" aria-labelledby="blog-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">📰 News and Tips</span>
+      <h2 class="section-title" id="blog-heading">Helpful Guides and Tips</h2>
+      <p class="section-subtitle">
+        Expert advice on choosing, using, and maintaining your outboard motor
+      </p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem;">
+      {% for post in blog_posts %}
+        <article class="blog-card animate-on-scroll">
+          <div class="blog-card-image">
+            <a href="{{ post.get_absolute_url }}">
+              {% if post.featured_image %}
+                <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" loading="lazy" />
+              {% else %}
+                <div class="no-image-placeholder" style="height:200px;">
+                  <span style="font-size:3rem;">📰</span>
+                </div>
+              {% endif %}
+            </a>
+          </div>
+          <div class="blog-card-body">
+            <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+              <span style="background:#dbeafe; color:#1d4ed8; padding:0.2rem 0.6rem; border-radius:4px; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">
+                {{ post.get_category_display }}
+              </span>
+              <span style="color:#94a3b8; font-size:0.75rem;">{{ post.read_time_minutes }} min read</span>
+            </div>
+            <h3 style="font-size:1rem; font-weight:700; color:#0a1628; margin-bottom:0.5rem; line-height:1.3;">
+              <a href="{{ post.get_absolute_url }}" style="color:inherit; transition:color 0.2s;"
+                 onmouseover="this.style.color='#1d4ed8'" onmouseout="this.style.color='inherit'">
+                {{ post.title }}
+              </a>
+            </h3>
+            <p style="color:#475569; font-size:0.85rem; line-height:1.6; margin-bottom:1rem;">
+              {{ post.excerpt|truncatechars:120 }}
+            </p>
+            <a href="{{ post.get_absolute_url }}"
+               style="color:#1d4ed8; font-size:0.85rem; font-weight:600; display:inline-flex; align-items:center; gap:0.3rem;">
+              Read more
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="{% url 'blog:blog_list' %}" class="btn btn-secondary">
+        View All Articles
+      </a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ============================================
+     FINAL CTA SECTION
+     ============================================ -->
+<section style="background:linear-gradient(135deg, #0a1628 0%, #1e3a8a 50%, #0a1628 100%); padding:5rem 0; position:relative; overflow:hidden;" aria-labelledby="cta-heading">
+
+  <div style="position:absolute; top:-50%; left:-10%; width:500px; height:500px; background:radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%); pointer-events:none;" aria-hidden="true"></div>
+  <div style="position:absolute; bottom:-30%; right:-5%; width:400px; height:400px; background:radial-gradient(circle, rgba(6,182,212,0.1) 0%, transparent 70%); pointer-events:none;" aria-hidden="true"></div>
+
+  <div class="container" style="position:relative; text-align:center;">
+    <div style="font-size:3rem; margin-bottom:1rem;">⚓</div>
+    <h2 id="cta-heading" style="font-size:clamp(1.75rem, 4vw, 2.75rem); font-weight:900; color:white; margin-bottom:1rem; letter-spacing:-0.02em;">
+      Ready to Find Your Perfect Motor?
+    </h2>
+    <p style="color:rgba(255,255,255,0.7); font-size:1.05rem; max-width:550px; margin:0 auto 2.5rem; line-height:1.7;">
+      Browse our full inventory of 500+ outboard motors or speak directly with our experts.
+      We will help you find the exact motor for your boat and budget.
+    </p>
+
+    <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; margin-bottom:2.5rem;">
+      <a href="{% url 'motors:motor_list' %}" class="btn btn-primary btn-lg">
+        Browse All Motors
+      </a>
+      <a href="https://wa.me/237683524844?text=Hello!%20I%20need%20help%20finding%20an%20outboard%20motor."
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn btn-lg"
+         style="background:#25D366; color:white;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        WhatsApp Us Now
+      </a>
+      <a href="{% url 'pages:contact' %}" class="btn btn-secondary btn-lg" style="border-color:rgba(255,255,255,0.3); color:white;">
+        Send a Message
+      </a>
+    </div>
+
+    <!-- Trust signals row -->
+    <div style="display:flex; justify-content:center; align-items:center; gap:2rem; flex-wrap:wrap; color:rgba(255,255,255,0.6); font-size:0.8rem;">
+      <span>✅ No registration required</span>
+      <span style="color:rgba(255,255,255,0.2);">|</span>
+      <span>🔒 Secure ordering</span>
+      <span style="color:rgba(255,255,255,0.2);">|</span>
+      <span>🚚 Fast worldwide shipping</span>
+      <span style="color:rgba(255,255,255,0.2);">|</span>
+      <span>⭐ 9.8/10 customer rating</span>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

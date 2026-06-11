@@ -1,0 +1,622 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+  {% if q %}Search: {{ q }} |{% endif %}
+  Outboard Motors for Sale | OutboardMotors and Engines
+{% endblock %}
+
+{% block meta_description %}
+  Browse {{ total_count }} outboard motors for sale. New and used motors from Yamaha, Honda, Mercury, Suzuki and more. Filter by HP, brand, shaft length and steering type.
+{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div style="background:linear-gradient(135deg, #0a1628, #1e3a8a); padding:2.5rem 0; border-bottom:3px solid #1d4ed8;">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="margin-bottom:1rem;">
+      <a href="{% url 'pages:home' %}" class="breadcrumb-item">Home</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round" class="breadcrumb-sep"><polyline points="9 18 15 12 9 6"/></svg>
+      <span class="breadcrumb-current" style="color:rgba(255,255,255,0.85);">All Motors</span>
+    </nav>
+
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+      <div>
+        <h1 style="font-size:clamp(1.5rem, 3vw, 2.25rem); font-weight:800; color:white; margin-bottom:0.35rem;">
+          {% if q %}
+            Search results for "{{ q }}"
+          {% elif condition == 'new' %}
+            New Outboard Motors
+          {% elif condition == 'used' %}
+            Used Outboard Motors
+          {% elif brand_slug %}
+            {{ brand_slug|title }} Outboard Motors
+          {% else %}
+            All Outboard Motors
+          {% endif %}
+        </h1>
+        <p style="color:rgba(255,255,255,0.6); font-size:0.9rem;">
+          <strong style="color:white;">{{ total_count }}</strong> motor{{ total_count|pluralize }} available
+          &mdash; in stock, ready to ship
+        </p>
+      </div>
+
+      <!-- Sort dropdown -->
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <label style="color:rgba(255,255,255,0.7); font-size:0.85rem; font-weight:500; white-space:nowrap;">Sort by:</label>
+        <select onchange="window.location.href=this.value"
+                style="background:#112240; border:1px solid rgba(255,255,255,0.2); color:white; padding:0.5rem 0.75rem; border-radius:7px; font-size:0.85rem; cursor:pointer; outline:none;">
+          {% with base_url=request.get_full_path %}
+            <option value="?{% for key, value in request.GET.items %}{% if key != 'sort' and key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}sort=featured"
+                    {% if sort_by == 'featured' %}selected{% endif %}>Featured</option>
+            <option value="?{% for key, value in request.GET.items %}{% if key != 'sort' and key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}sort=newest"
+                    {% if sort_by == 'newest' %}selected{% endif %}>Newest First</option>
+            <option value="?{% for key, value in request.GET.items %}{% if key != 'sort' and key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}sort=price_asc"
+                    {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+            <option value="?{% for key, value in request.GET.items %}{% if key != 'sort' and key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}sort=price_desc"
+                    {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+            <option value="?{% for key, value in request.GET.items %}{% if key != 'sort' and key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}sort=hp_asc"
+                    {% if sort_by == 'hp_asc' %}selected{% endif %}>HP: Low to High</option>
+            <option value="?{% for key, value in request.GET.items %}{% if key != 'sort' and key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}sort=hp_desc"
+                    {% if sort_by == 'hp_desc' %}selected{% endif %}>HP: High to Low</option>
+          {% endwith %}
+        </select>
+      </div>
+    </div>
+
+    <!-- Active Filter Tags -->
+    {% if active_filters %}
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1rem;">
+        <span style="color:rgba(255,255,255,0.5); font-size:0.8rem; line-height:2;">Active filters:</span>
+        {% for label, value, key in active_filters %}
+          <a href="?{% for k, v in request.GET.items %}{% if k != key and k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}"
+             style="display:inline-flex; align-items:center; gap:0.4rem; background:rgba(29,78,216,0.4); border:1px solid rgba(59,130,246,0.5); color:white; padding:0.25rem 0.6rem; border-radius:20px; font-size:0.75rem; font-weight:600; transition:all 0.2s;"
+             title="Remove {{ label }} filter"
+             onmouseover="this.style.background='rgba(239,68,68,0.4)'; this.style.borderColor='rgba(239,68,68,0.5)'"
+             onmouseout="this.style.background='rgba(29,78,216,0.4)'; this.style.borderColor='rgba(59,130,246,0.5)'">
+            {{ label }}: {{ value }}
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </a>
+        {% endfor %}
+        <a href="{% url 'motors:motor_list' %}"
+           style="display:inline-flex; align-items:center; gap:0.3rem; color:rgba(255,255,255,0.5); font-size:0.75rem; padding:0.25rem 0.5rem; transition:color 0.2s;"
+           onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">
+          Clear all
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+<!-- Mobile Filter Toggle -->
+<div class="container" style="padding-top:1rem; padding-bottom:0;">
+  <button id="filter-toggle-btn"
+          class="btn btn-secondary btn-sm hide-desktop"
+          style="width:100%; justify-content:center; gap:0.5rem; margin-bottom:1rem;">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+    Filter Motors
+    {% if active_filters %}
+      <span style="background:#1d4ed8; color:white; border-radius:10px; padding:0.1rem 0.4rem; font-size:0.7rem; font-weight:700;">{{ active_filters|length }}</span>
+    {% endif %}
+  </button>
+</div>
+
+<!-- Main Content Area -->
+<div class="container" style="padding-top:1.5rem; padding-bottom:4rem;">
+  <div class="catalog-filter-layout">
+
+    <!-- ============================================
+         FILTER SIDEBAR
+         ============================================ -->
+    <aside id="filter-sidebar" class="filter-sidebar" style="position:sticky; top:80px;" aria-label="Filter motors">
+      <div class="filter-header">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        Filter Motors
+        {% if active_filters %}
+          <span style="margin-left:auto; background:rgba(255,255,255,0.2); padding:0.1rem 0.4rem; border-radius:8px; font-size:0.7rem;">{{ active_filters|length }} active</span>
+        {% endif %}
+      </div>
+
+      <form method="GET" id="filter-form" action="{% url 'motors:motor_list' %}">
+        <!-- Keep sort -->
+        {% if sort_by %}<input type="hidden" name="sort" value="{{ sort_by }}" />{% endif %}
+
+        <!-- Condition -->
+        <div class="filter-group">
+          <div class="filter-group-title">
+            Condition
+            <svg class="filter-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="filter-options">
+            <label class="filter-option">
+              <input type="radio" name="condition" value=""
+                     {% if not condition %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              All conditions
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="condition" value="new"
+                     {% if condition == 'new' %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              New motors
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="condition" value="used"
+                     {% if condition == 'used' %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              Used motors
+            </label>
+          </div>
+        </div>
+
+        <!-- Brand -->
+        <div class="filter-group">
+          <div class="filter-group-title">
+            Brand
+            <svg class="filter-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="filter-options">
+            {% for brand in all_brands %}
+              <label class="filter-option">
+                <input type="radio" name="brand" value="{{ brand.slug }}"
+                       {% if brand_slug == brand.slug %}checked{% endif %}
+                       onchange="this.form.submit()" />
+                {{ brand.name }}
+                {% if brand.is_official_dealer %}
+                  <span style="font-size:0.6rem; color:#059669; font-weight:700; margin-left:0.25rem;">DEALER</span>
+                {% endif %}
+              </label>
+            {% endfor %}
+            {% if brand_slug %}
+              <label class="filter-option">
+                <input type="radio" name="brand" value=""
+                       onchange="this.form.submit()" />
+                All brands
+              </label>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Horsepower Range -->
+        <div class="filter-group">
+          <div class="filter-group-title">
+            Horsepower (HP)
+            <svg class="filter-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="filter-options">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-bottom:0.75rem;">
+              <div>
+                <label style="font-size:0.72rem; color:#6b7280; display:block; margin-bottom:0.25rem;">Min HP</label>
+                <input type="number" name="hp_min" value="{{ hp_min }}"
+                       placeholder="0" min="0" max="999"
+                       class="form-input" style="padding:0.4rem 0.5rem; font-size:0.82rem;" />
+              </div>
+              <div>
+                <label style="font-size:0.72rem; color:#6b7280; display:block; margin-bottom:0.25rem;">Max HP</label>
+                <input type="number" name="hp_max" value="{{ hp_max }}"
+                       placeholder="350" min="0" max="999"
+                       class="form-input" style="padding:0.4rem 0.5rem; font-size:0.82rem;" />
+              </div>
+            </div>
+            <!-- Quick HP select -->
+            <div style="display:flex; flex-wrap:wrap; gap:0.3rem;">
+              <a href="?{% for k, v in request.GET.items %}{% if k != 'hp_min' and k != 'hp_max' and k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}hp_max=10"
+                 style="font-size:0.72rem; padding:0.2rem 0.5rem; border-radius:4px; border:1px solid #e2e8f0; color:#475569; transition:all 0.2s;"
+                 onmouseover="this.style.background='#1d4ed8'; this.style.color='white'; this.style.borderColor='#1d4ed8'"
+                 onmouseout="this.style.background=''; this.style.color='#475569'; this.style.borderColor='#e2e8f0'">
+                2.5-10
+              </a>
+              <a href="?{% for k, v in request.GET.items %}{% if k != 'hp_min' and k != 'hp_max' and k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}hp_min=10&hp_max=30"
+                 style="font-size:0.72rem; padding:0.2rem 0.5rem; border-radius:4px; border:1px solid #e2e8f0; color:#475569; transition:all 0.2s;"
+                 onmouseover="this.style.background='#1d4ed8'; this.style.color='white'; this.style.borderColor='#1d4ed8'"
+                 onmouseout="this.style.background=''; this.style.color='#475569'; this.style.borderColor='#e2e8f0'">
+                10-30
+              </a>
+              <a href="?{% for k, v in request.GET.items %}{% if k != 'hp_min' and k != 'hp_max' and k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}hp_min=30&hp_max=60"
+                 style="font-size:0.72rem; padding:0.2rem 0.5rem; border-radius:4px; border:1px solid #e2e8f0; color:#475569; transition:all 0.2s;"
+                 onmouseover="this.style.background='#1d4ed8'; this.style.color='white'; this.style.borderColor='#1d4ed8'"
+                 onmouseout="this.style.background=''; this.style.color='#475569'; this.style.borderColor='#e2e8f0'">
+                30-60
+              </a>
+              <a href="?{% for k, v in request.GET.items %}{% if k != 'hp_min' and k != 'hp_max' and k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}hp_min=60&hp_max=115"
+                 style="font-size:0.72rem; padding:0.2rem 0.5rem; border-radius:4px; border:1px solid #e2e8f0; color:#475569; transition:all 0.2s;"
+                 onmouseover="this.style.background='#1d4ed8'; this.style.color='white'; this.style.borderColor='#1d4ed8'"
+                 onmouseout="this.style.background=''; this.style.color='#475569'; this.style.borderColor='#e2e8f0'">
+                60-115
+              </a>
+              <a href="?{% for k, v in request.GET.items %}{% if k != 'hp_min' and k != 'hp_max' and k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}hp_min=115&hp_max=200"
+                 style="font-size:0.72rem; padding:0.2rem 0.5rem; border-radius:4px; border:1px solid #e2e8f0; color:#475569; transition:all 0.2s;"
+                 onmouseover="this.style.background='#1d4ed8'; this.style.color='white'; this.style.borderColor='#1d4ed8'"
+                 onmouseout="this.style.background=''; this.style.color='#475569'; this.style.borderColor='#e2e8f0'">
+                115-200
+              </a>
+              <a href="?{% for k, v in request.GET.items %}{% if k != 'hp_min' and k != 'hp_max' and k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}hp_min=200"
+                 style="font-size:0.72rem; padding:0.2rem 0.5rem; border-radius:4px; border:1px solid #e2e8f0; color:#475569; transition:all 0.2s;"
+                 onmouseover="this.style.background='#1d4ed8'; this.style.color='white'; this.style.borderColor='#1d4ed8'"
+                 onmouseout="this.style.background=''; this.style.color='#475569'; this.style.borderColor='#e2e8f0'">
+                200+
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shaft Length -->
+        <div class="filter-group">
+          <div class="filter-group-title">
+            Shaft Length
+            <svg class="filter-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="filter-options">
+            <label class="filter-option">
+              <input type="radio" name="shaft" value=""
+                     {% if not shaft %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              All lengths
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="shaft" value="short"
+                     {% if shaft == 'short' %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              Short — 15 inch / 38cm
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="shaft" value="long"
+                     {% if shaft == 'long' %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              Long — 20 inch / 51cm
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="shaft" value="extra_long"
+                     {% if shaft == 'extra_long' %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              Extra Long — 25 inch / 63cm
+            </label>
+          </div>
+        </div>
+
+        <!-- Steering -->
+        <div class="filter-group">
+          <div class="filter-group-title">
+            Steering Type
+            <svg class="filter-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="filter-options">
+            <label class="filter-option">
+              <input type="radio" name="steering" value=""
+                     {% if not steering %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              All types
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="steering" value="tiller"
+                     {% if steering == 'tiller' %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              Tiller Handle
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="steering" value="remote"
+                     {% if steering == 'remote' %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              Remote Control
+            </label>
+          </div>
+        </div>
+
+        <!-- Starting System -->
+        <div class="filter-group">
+          <div class="filter-group-title">
+            Starting System
+            <svg class="filter-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="filter-options">
+            <label class="filter-option">
+              <input type="radio" name="starting" value=""
+                     {% if not starting %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              All types
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="starting" value="manual"
+                     {% if starting == 'manual' %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              Manual Start
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="starting" value="electric"
+                     {% if starting == 'electric' %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              Electric Start
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="starting" value="both"
+                     {% if starting == 'both' %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              Manual &amp; Electric
+            </label>
+          </div>
+        </div>
+
+        <!-- Fuel Type -->
+        <div class="filter-group">
+          <div class="filter-group-title">
+            Fuel Type
+            <svg class="filter-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="filter-options">
+            <label class="filter-option">
+              <input type="radio" name="fuel" value=""
+                     {% if not fuel %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              All fuel types
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="fuel" value="petrol"
+                     {% if fuel == 'petrol' %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              Petrol
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="fuel" value="diesel"
+                     {% if fuel == 'diesel' %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              Diesel
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="fuel" value="electric"
+                     {% if fuel == 'electric' %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              Electric
+            </label>
+          </div>
+        </div>
+
+        <!-- Extra Features -->
+        <div class="filter-group">
+          <div class="filter-group-title">
+            Features
+            <svg class="filter-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="filter-options">
+            <label class="filter-option">
+              <input type="checkbox" name="power_trim" value="1"
+                     {% if power_trim == '1' %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              Power Trim &amp; Tilt
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" name="high_thrust" value="1"
+                     {% if high_thrust == '1' %}checked{% endif %}
+                     onchange="this.form.submit()" />
+              High Thrust
+            </label>
+          </div>
+        </div>
+
+        <!-- Apply / Reset -->
+        <div style="padding:1rem 1.25rem; background:#f8fafc; border-top:1px solid #e2e8f0; display:flex; gap:0.5rem;">
+          <button type="submit" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;">
+            Apply Filters
+          </button>
+          <a href="{% url 'motors:motor_list' %}" class="btn btn-secondary btn-sm">
+            Reset
+          </a>
+        </div>
+
+      </form>
+    </aside>
+
+    <!-- ============================================
+         MOTORS GRID
+         ============================================ -->
+    <div>
+
+      {% if motors %}
+        <div class="motors-grid-responsive">
+          {% for motor in motors %}
+            <article class="motor-card" aria-labelledby="motor-{{ motor.id }}-title">
+
+              <!-- Image - clicking takes to detail page -->
+              <div class="motor-card-image">
+                <a href="{{ motor.get_absolute_url }}"
+                   aria-label="View full details of {{ motor.brand.name }} {{ motor.model_name }}">
+                  {% if motor.main_image %}
+                    <img
+                      src="{{ motor.main_image.image.url }}"
+                      alt="{{ motor.main_image.alt_text|default:motor.model_name }}"
+                      loading="lazy"
+                    />
+                  {% else %}
+                    <div class="no-image-placeholder">
+                      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linecap="round">
+                        <circle cx="12" cy="5" r="3"/>
+                        <line x1="12" y1="22" x2="12" y2="8"/>
+                        <path d="M5 12H2a10 10 0 0020 0h-3"/>
+                      </svg>
+                      <span style="font-size:0.8rem; color:#94a3b8; margin-top:0.5rem;">No image available</span>
+                    </div>
+                  {% endif %}
+                </a>
+
+                <!-- Condition Badge -->
+                <span class="motor-card-badge {% if motor.condition == 'new' %}badge-new{% else %}badge-used{% endif %}">
+                  {% if motor.condition == 'new' %}New{% else %}Used{% endif %}
+                </span>
+
+                <!-- Sale Badge -->
+                {% if motor.is_on_sale %}
+                  <span class="motor-card-badge badge-sale">
+                    -{{ motor.discount_percentage }}%
+                  </span>
+                {% endif %}
+              </div>
+
+              <!-- Card Body -->
+              <div class="motor-card-body">
+                <div class="motor-card-brand">{{ motor.brand.name }}</div>
+                <h2 class="motor-card-title" id="motor-{{ motor.id }}-title">
+                  <a href="{{ motor.get_absolute_url }}" style="color:inherit;">
+                    {{ motor.model_name }}
+                  </a>
+                </h2>
+
+                <!-- Spec Tags -->
+                <div class="motor-card-specs">
+                  <span class="spec-tag">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    {{ motor.horsepower }} HP
+                  </span>
+                  <span class="spec-tag">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    {{ motor.shaft_display }}
+                  </span>
+                  <span class="spec-tag">
+                    {{ motor.get_steering_display }}
+                  </span>
+                  {% if motor.year %}
+                    <span class="spec-tag">{{ motor.year }}</span>
+                  {% endif %}
+                  {% if motor.has_power_trim %}
+                    <span class="spec-tag" style="background:#dbeafe; color:#1d4ed8;">Power Trim</span>
+                  {% endif %}
+                </div>
+
+                <!-- Short Description -->
+                {% if motor.short_description %}
+                  <p style="font-size:0.8rem; color:#64748b; line-height:1.5; margin-bottom:0.75rem;">
+                    {{ motor.short_description|truncatechars:90 }}
+                  </p>
+                {% endif %}
+
+                <!-- Price -->
+                <div class="motor-card-price">
+                  {% if motor.is_on_sale %}
+                    <span class="price-original">Was ${{ motor.original_price|floatformat:2 }}</span>
+                  {% endif %}
+                  <span class="price-current {% if motor.is_on_sale %}on-sale{% endif %}">
+                    ${{ motor.price|floatformat:2 }}
+                  </span>
+                </div>
+
+                <!-- Warranty badge -->
+                <div style="margin-top:0.5rem;">
+                  <span style="display:inline-flex; align-items:center; gap:0.3rem; font-size:0.7rem; color:#059669; font-weight:600;">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    {{ motor.warranty }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Card Footer -->
+              <div class="motor-card-footer">
+                <a href="{{ motor.get_absolute_url }}"
+                   class="btn btn-primary btn-sm"
+                   style="flex:1; justify-content:center;">
+                  View Details
+                </a>
+                <a href="https://wa.me/237683524844?text=Hello!%20I%20am%20interested%20in%20the%20{{ motor.brand.name }}%20{{ motor.model_name }}%20{{ motor.horsepower }}HP.%20Can%20you%20give%20me%20more%20information?"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-sm"
+                   style="background:#25D366; color:white; padding:0.5rem 0.75rem;"
+                   title="Enquire on WhatsApp"
+                   aria-label="Ask about this motor on WhatsApp">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="white">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                  </svg>
+                </a>
+              </div>
+
+            </article>
+          {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+          <nav class="pagination" aria-label="Motor listing pages">
+            {% if page_obj.has_previous %}
+              <a href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}"
+                 class="page-btn" aria-label="Previous page">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </a>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+              {% if page_obj.number == num %}
+                <span class="page-btn active" aria-current="page">{{ num }}</span>
+              {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                <a href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}page={{ num }}"
+                   class="page-btn">{{ num }}</a>
+              {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+              <a href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}"
+                 class="page-btn" aria-label="Next page">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </a>
+            {% endif %}
+          </nav>
+
+          <p style="text-align:center; color:#94a3b8; font-size:0.8rem; margin-top:1rem;">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            &mdash; showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ total_count }} motors
+          </p>
+        {% endif %}
+
+      {% else %}
+        <!-- No Results State -->
+        <div style="text-align:center; padding:5rem 2rem; background:white; border-radius:16px; border:2px dashed #e2e8f0;">
+          <div style="width:80px; height:80px; background:#f1f5f9; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem;">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+              <line x1="11" y1="8" x2="11" y2="14"/>
+              <line x1="8" y1="11" x2="14" y2="11"/>
+            </svg>
+          </div>
+          <h3 style="font-size:1.25rem; font-weight:700; color:#0a1628; margin-bottom:0.5rem;">No motors found</h3>
+          <p style="color:#64748b; max-width:420px; margin:0 auto 2rem; line-height:1.6; font-size:0.9rem;">
+            We could not find any motors matching your filters. Try adjusting your search criteria, or contact us and we will help you find the right motor.
+          </p>
+          <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+            <a href="{% url 'motors:motor_list' %}" class="btn btn-primary">Clear All Filters</a>
+            <a href="{% url 'pages:contact' %}" class="btn btn-secondary">Contact Us</a>
+          </div>
+
+          <!-- Notify me form -->
+          <div style="margin-top:3rem; padding:2rem; background:#f8fafc; border-radius:12px; max-width:450px; margin-left:auto; margin-right:auto; border:1px solid #e2e8f0;">
+            <h4 style="font-size:0.95rem; font-weight:700; color:#0a1628; margin-bottom:0.35rem;">Stay Notified</h4>
+            <p style="font-size:0.8rem; color:#64748b; margin-bottom:1rem;">Leave your email and we will notify you when new stock arrives.</p>
+            <form style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <input type="email" placeholder="your@email.com" class="form-input" style="flex:1; min-width:200px;" />
+              <button type="submit" class="btn btn-primary btn-sm">Notify Me</button>
+            </form>
+          </div>
+
+        </div>
+      {% endif %}
+
+    </div>
+    <!-- END MOTORS GRID -->
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Mobile filter sidebar toggle
+  const filterToggleBtn = document.getElementById('filter-toggle-btn');
+  const filterSidebar = document.getElementById('filter-sidebar');
+
+  if (filterToggleBtn && filterSidebar) {
+    filterToggleBtn.addEventListener('click', function () {
+      filterSidebar.classList.toggle('mobile-open');
+    });
+  }
+</script>
+{% endblock %}

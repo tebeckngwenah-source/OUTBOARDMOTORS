@@ -1,0 +1,507 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout | OutboardMotors and Engines{% endblock %}
+
+{% block content %}
+
+<!-- Header -->
+<div style="background:linear-gradient(135deg, #0a1628, #1e3a8a); padding:2rem 0; border-bottom:3px solid #1d4ed8;">
+  <div class="container">
+    <nav class="breadcrumb" style="margin-bottom:0.75rem;">
+      <a href="{% url 'pages:home' %}" class="breadcrumb-item" style="color:rgba(255,255,255,0.6);">Home</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <a href="{% url 'orders:cart' %}" class="breadcrumb-item" style="color:rgba(255,255,255,0.6);">Cart</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <span style="color:rgba(255,255,255,0.85); font-weight:600;">Checkout</span>
+    </nav>
+    <h1 style="color:white; font-size:1.75rem; font-weight:800; margin:0;">Complete Your Order</h1>
+    <p style="color:rgba(255,255,255,0.6); margin-top:0.35rem; font-size:0.875rem;">
+      Fill in your details below and we will contact you to confirm and arrange payment.
+    </p>
+  </div>
+</div>
+
+<div class="container" style="padding-top:2.5rem; padding-bottom:4rem;">
+
+  <!-- Progress Steps -->
+  <div style="display:flex; align-items:center; justify-content:center; gap:0; margin-bottom:2.5rem; flex-wrap:wrap;">
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+      <div style="width:32px; height:32px; border-radius:50%; background:#1d4ed8; color:white; display:flex; align-items:center; justify-content:center;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <span style="font-size:0.82rem; font-weight:600; color:#1d4ed8;">Cart</span>
+    </div>
+    <div style="width:60px; height:2px; background:#1d4ed8; margin:0 0.5rem;"></div>
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+      <div style="width:32px; height:32px; border-radius:50%; background:#1d4ed8; color:white; display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:800;">2</div>
+      <span style="font-size:0.82rem; font-weight:700; color:#1d4ed8;">Your Details</span>
+    </div>
+    <div style="width:60px; height:2px; background:#e2e8f0; margin:0 0.5rem;"></div>
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+      <div style="width:32px; height:32px; border-radius:50%; background:#e2e8f0; color:#94a3b8; display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:800;">3</div>
+      <span style="font-size:0.82rem; font-weight:600; color:#94a3b8;">Confirmation</span>
+    </div>
+  </div>
+
+  <form method="POST" action="{% url 'orders:checkout' %}" id="checkout-form" novalidate>
+    {% csrf_token %}
+
+    <div class="cart-checkout-layout">
+
+      <!-- ============ LEFT: FORM FIELDS ============ -->
+      <div style="display:flex; flex-direction:column; gap:1.5rem;">
+
+        <!-- Info Banner -->
+        <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:1rem 1.25rem; display:flex; gap:0.75rem; align-items:flex-start;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" style="flex-shrink:0; margin-top:0.1rem;">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <div>
+            <strong style="font-size:0.875rem; color:#1e40af;">How does this work?</strong>
+            <p style="font-size:0.82rem; color:#1e40af; margin:0.2rem 0 0; line-height:1.6;">
+              After submitting, our team contacts you within 24 hours to confirm availability and arrange payment via your chosen method. This is a secure reservation — no payment is taken automatically online.
+            </p>
+          </div>
+        </div>
+
+        <!-- Personal Information -->
+        <div style="background:white; border-radius:14px; border:1px solid #e2e8f0; overflow:hidden; box-shadow:0 1px 6px rgba(0,0,0,0.04);">
+          <div style="background:#f8fafc; padding:1rem 1.5rem; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; gap:0.5rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <h2 style="font-size:0.95rem; font-weight:700; color:#0a1628; margin:0;">Personal Information</h2>
+          </div>
+          <div class="form-two-col" style="padding:1.5rem;">
+
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">First Name <span class="required">*</span></label>
+              <input type="text" name="first_name" class="form-input"
+                     placeholder="John"
+                     value="{{ request.POST.first_name }}"
+                     required autocomplete="given-name" />
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">Last Name <span class="required">*</span></label>
+              <input type="text" name="last_name" class="form-input"
+                     placeholder="Smith"
+                     value="{{ request.POST.last_name }}"
+                     required autocomplete="family-name" />
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">Email Address <span class="required">*</span></label>
+              <input type="email" name="email" class="form-input"
+                     placeholder="john@example.com"
+                     value="{{ request.POST.email }}"
+                     required autocomplete="email" />
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">Phone Number <span class="required">*</span></label>
+              <input type="tel" name="phone" class="form-input"
+                     placeholder="+1 234 567 8900"
+                     value="{{ request.POST.phone }}"
+                     required autocomplete="tel" />
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Delivery Address -->
+        <div style="background:white; border-radius:14px; border:1px solid #e2e8f0; overflow:hidden; box-shadow:0 1px 6px rgba(0,0,0,0.04);">
+          <div style="background:#f8fafc; padding:1rem 1.5rem; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; gap:0.5rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <h2 style="font-size:0.95rem; font-weight:700; color:#0a1628; margin:0;">Delivery Address</h2>
+          </div>
+          <div style="padding:1.5rem; display:flex; flex-direction:column; gap:1.25rem;">
+
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">Street Address <span class="required">*</span></label>
+              <input type="text" name="address" class="form-input"
+                     placeholder="123 Main Street, Apt 4B"
+                     value="{{ request.POST.address }}"
+                     required autocomplete="street-address" />
+            </div>
+
+            <div class="form-two-col">
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">City <span class="required">*</span></label>
+                <input type="text" name="city" class="form-input"
+                       placeholder="Amsterdam"
+                       value="{{ request.POST.city }}"
+                       required autocomplete="address-level2" />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">State / Province</label>
+                <input type="text" name="state_province" class="form-input"
+                       placeholder="North Holland"
+                       value="{{ request.POST.state_province }}"
+                       autocomplete="address-level1" />
+              </div>
+            </div>
+
+            <div class="form-two-col">
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">ZIP / Postal Code <span class="required">*</span></label>
+                <input type="text" name="zip_postal_code" class="form-input"
+                       placeholder="1234 AB"
+                       value="{{ request.POST.zip_postal_code }}"
+                       required autocomplete="postal-code" />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">Country <span class="required">*</span></label>
+                <select name="country" class="form-select" required autocomplete="country-name">
+                  <option value="">Select your country...</option>
+                  <option value="Netherlands"     {% if request.POST.country == 'Netherlands' %}selected{% endif %}>Netherlands</option>
+                  <option value="Germany"         {% if request.POST.country == 'Germany' %}selected{% endif %}>Germany</option>
+                  <option value="France"          {% if request.POST.country == 'France' %}selected{% endif %}>France</option>
+                  <option value="Belgium"         {% if request.POST.country == 'Belgium' %}selected{% endif %}>Belgium</option>
+                  <option value="United Kingdom"  {% if request.POST.country == 'United Kingdom' %}selected{% endif %}>United Kingdom</option>
+                  <option value="Spain"           {% if request.POST.country == 'Spain' %}selected{% endif %}>Spain</option>
+                  <option value="Italy"           {% if request.POST.country == 'Italy' %}selected{% endif %}>Italy</option>
+                  <option value="Portugal"        {% if request.POST.country == 'Portugal' %}selected{% endif %}>Portugal</option>
+                  <option value="Sweden"          {% if request.POST.country == 'Sweden' %}selected{% endif %}>Sweden</option>
+                  <option value="Norway"          {% if request.POST.country == 'Norway' %}selected{% endif %}>Norway</option>
+                  <option value="Denmark"         {% if request.POST.country == 'Denmark' %}selected{% endif %}>Denmark</option>
+                  <option value="Finland"         {% if request.POST.country == 'Finland' %}selected{% endif %}>Finland</option>
+                  <option value="Poland"          {% if request.POST.country == 'Poland' %}selected{% endif %}>Poland</option>
+                  <option value="Austria"         {% if request.POST.country == 'Austria' %}selected{% endif %}>Austria</option>
+                  <option value="Switzerland"     {% if request.POST.country == 'Switzerland' %}selected{% endif %}>Switzerland</option>
+                  <option value="United States"   {% if request.POST.country == 'United States' %}selected{% endif %}>United States</option>
+                  <option value="Canada"          {% if request.POST.country == 'Canada' %}selected{% endif %}>Canada</option>
+                  <option value="Australia"       {% if request.POST.country == 'Australia' %}selected{% endif %}>Australia</option>
+                  <option value="Cameroon"        {% if request.POST.country == 'Cameroon' %}selected{% endif %}>Cameroon</option>
+                  <option value="South Africa"    {% if request.POST.country == 'South Africa' %}selected{% endif %}>South Africa</option>
+                  <option value="Nigeria"         {% if request.POST.country == 'Nigeria' %}selected{% endif %}>Nigeria</option>
+                  <option value="Ghana"           {% if request.POST.country == 'Ghana' %}selected{% endif %}>Ghana</option>
+                  <option value="Other"           {% if request.POST.country == 'Other' %}selected{% endif %}>Other</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ============================================
+             PAYMENT METHOD — Professional Options Only
+             ============================================ -->
+        <div style="background:white; border-radius:14px; border:1px solid #e2e8f0; overflow:hidden; box-shadow:0 1px 6px rgba(0,0,0,0.04);">
+          <div style="background:#f8fafc; padding:1rem 1.5rem; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; gap:0.5rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+            <div>
+              <h2 style="font-size:0.95rem; font-weight:700; color:#0a1628; margin:0;">Payment Method</h2>
+              <p style="font-size:0.72rem; color:#6b7280; margin:0.15rem 0 0;">
+                Select your preferred method. We will send payment instructions after confirming your order.
+              </p>
+            </div>
+          </div>
+
+          <div style="padding:1.5rem;">
+            <div class="payment-grid">
+
+              <!-- Debit Card -->
+              <label class="payment-card-label"
+                     style="display:flex; align-items:center; gap:0.875rem; padding:1rem 1.125rem; border:2px solid #e2e8f0; border-radius:12px; cursor:pointer; transition:all 0.2s; position:relative;">
+                <input type="radio" name="payment_method" value="debit_card"
+                       class="payment-radio"
+                       {% if request.POST.payment_method == 'debit_card' or not request.POST.payment_method %}checked{% endif %}
+                       style="accent-color:#1d4ed8; width:17px; height:17px; flex-shrink:0;" />
+                <div style="display:flex; align-items:center; gap:0.6rem; flex:1;">
+                  <!-- Debit Card SVG Icon -->
+                  <div style="width:36px; height:26px; background:linear-gradient(135deg, #1d4ed8, #3b82f6); border-radius:5px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <svg width="18" height="14" viewBox="0 0 24 18" fill="none">
+                      <rect width="24" height="18" rx="3" fill="none" stroke="white" stroke-width="1.5"/>
+                      <rect y="4" width="24" height="4" fill="white" opacity="0.4"/>
+                      <rect x="3" y="11" width="6" height="2" rx="1" fill="white"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div style="font-size:0.85rem; font-weight:700; color:#0a1628; line-height:1.2;">Debit Card</div>
+                    <div style="font-size:0.68rem; color:#6b7280;">Visa, Mastercard, etc.</div>
+                  </div>
+                </div>
+              </label>
+
+              <!-- Credit Card -->
+              <label class="payment-card-label"
+                     style="display:flex; align-items:center; gap:0.875rem; padding:1rem 1.125rem; border:2px solid #e2e8f0; border-radius:12px; cursor:pointer; transition:all 0.2s; position:relative;">
+                <input type="radio" name="payment_method" value="credit_card"
+                       class="payment-radio"
+                       {% if request.POST.payment_method == 'credit_card' %}checked{% endif %}
+                       style="accent-color:#1d4ed8; width:17px; height:17px; flex-shrink:0;" />
+                <div style="display:flex; align-items:center; gap:0.6rem; flex:1;">
+                  <div style="width:36px; height:26px; background:linear-gradient(135deg, #7c3aed, #a78bfa); border-radius:5px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <svg width="18" height="14" viewBox="0 0 24 18" fill="none">
+                      <rect width="24" height="18" rx="3" fill="none" stroke="white" stroke-width="1.5"/>
+                      <rect y="4" width="24" height="4" fill="white" opacity="0.4"/>
+                      <rect x="3" y="11" width="6" height="2" rx="1" fill="white"/>
+                      <circle cx="20" cy="13" r="2" fill="white" opacity="0.6"/>
+                      <circle cx="17.5" cy="13" r="2" fill="white" opacity="0.9"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div style="font-size:0.85rem; font-weight:700; color:#0a1628; line-height:1.2;">Credit Card</div>
+                    <div style="font-size:0.68rem; color:#6b7280;">Visa, Mastercard, Amex</div>
+                  </div>
+                </div>
+              </label>
+
+              <!-- Virtual Card -->
+              <label class="payment-card-label"
+                     style="display:flex; align-items:center; gap:0.875rem; padding:1rem 1.125rem; border:2px solid #e2e8f0; border-radius:12px; cursor:pointer; transition:all 0.2s; position:relative;">
+                <input type="radio" name="payment_method" value="virtual_card"
+                       class="payment-radio"
+                       {% if request.POST.payment_method == 'virtual_card' %}checked{% endif %}
+                       style="accent-color:#1d4ed8; width:17px; height:17px; flex-shrink:0;" />
+                <div style="display:flex; align-items:center; gap:0.6rem; flex:1;">
+                  <div style="width:36px; height:26px; background:linear-gradient(135deg, #059669, #10b981); border-radius:5px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+                      <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div style="font-size:0.85rem; font-weight:700; color:#0a1628; line-height:1.2;">Virtual Card</div>
+                    <div style="font-size:0.68rem; color:#6b7280;">Revolut, N26, Wise</div>
+                  </div>
+                </div>
+              </label>
+
+              <!-- PayPal -->
+              <label class="payment-card-label"
+                     style="display:flex; align-items:center; gap:0.875rem; padding:1rem 1.125rem; border:2px solid #e2e8f0; border-radius:12px; cursor:pointer; transition:all 0.2s; position:relative;">
+                <input type="radio" name="payment_method" value="paypal"
+                       class="payment-radio"
+                       {% if request.POST.payment_method == 'paypal' %}checked{% endif %}
+                       style="accent-color:#1d4ed8; width:17px; height:17px; flex-shrink:0;" />
+                <div style="display:flex; align-items:center; gap:0.6rem; flex:1;">
+                  <div style="width:36px; height:26px; background:#003087; border-radius:5px; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:0 4px;">
+                    <svg viewBox="0 0 24 24" width="28" height="14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <text x="0" y="13" font-size="11" font-weight="800" fill="#009cde" font-family="Arial">Pay</text>
+                      <text x="14" y="13" font-size="11" font-weight="800" fill="#012169" font-family="Arial">Pal</text>
+                    </svg>
+                  </div>
+                  <div>
+                    <div style="font-size:0.85rem; font-weight:700; color:#0a1628; line-height:1.2;">PayPal</div>
+                    <div style="font-size:0.68rem; color:#6b7280;">Secure online payment</div>
+                  </div>
+                </div>
+              </label>
+
+              <!-- Bank Wire Transfer -->
+              <label class="payment-card-label"
+                     style="display:flex; align-items:center; gap:0.875rem; padding:1rem 1.125rem; border:2px solid #e2e8f0; border-radius:12px; cursor:pointer; transition:all 0.2s; position:relative;">
+                <input type="radio" name="payment_method" value="wire_transfer"
+                       class="payment-radio"
+                       {% if request.POST.payment_method == 'wire_transfer' %}checked{% endif %}
+                       style="accent-color:#1d4ed8; width:17px; height:17px; flex-shrink:0;" />
+                <div style="display:flex; align-items:center; gap:0.6rem; flex:1;">
+                  <div style="width:36px; height:26px; background:linear-gradient(135deg, #0a1628, #1e3a8a); border-radius:5px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div style="font-size:0.85rem; font-weight:700; color:#0a1628; line-height:1.2;">Bank Wire Transfer</div>
+                    <div style="font-size:0.68rem; color:#6b7280;">Direct bank-to-bank</div>
+                  </div>
+                </div>
+              </label>
+
+              <!-- Bank Deposit -->
+              <label class="payment-card-label"
+                     style="display:flex; align-items:center; gap:0.875rem; padding:1rem 1.125rem; border:2px solid #e2e8f0; border-radius:12px; cursor:pointer; transition:all 0.2s; position:relative;">
+                <input type="radio" name="payment_method" value="bank_deposit"
+                       class="payment-radio"
+                       {% if request.POST.payment_method == 'bank_deposit' %}checked{% endif %}
+                       style="accent-color:#1d4ed8; width:17px; height:17px; flex-shrink:0;" />
+                <div style="display:flex; align-items:center; gap:0.6rem; flex:1;">
+                  <div style="width:36px; height:26px; background:linear-gradient(135deg, #0891b2, #06b6d4); border-radius:5px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+                      <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div style="font-size:0.85rem; font-weight:700; color:#0a1628; line-height:1.2;">Bank Deposit</div>
+                    <div style="font-size:0.68rem; color:#6b7280;">Deposit to our account</div>
+                  </div>
+                </div>
+              </label>
+
+              <!-- Cryptocurrency -->
+              <label class="payment-card-label"
+                     style="display:flex; align-items:center; gap:0.875rem; padding:1rem 1.125rem; border:2px solid #e2e8f0; border-radius:12px; cursor:pointer; transition:all 0.2s; position:relative; grid-column:1/-1;">
+                <input type="radio" name="payment_method" value="crypto"
+                       class="payment-radio"
+                       {% if request.POST.payment_method == 'crypto' %}checked{% endif %}
+                       style="accent-color:#1d4ed8; width:17px; height:17px; flex-shrink:0;" />
+                <div style="display:flex; align-items:center; gap:0.6rem; flex:1;">
+                  <div style="width:36px; height:26px; background:linear-gradient(135deg, #f59e0b, #f97316); border-radius:5px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                      <path d="M11.944 17.97L4.58 13.62 11.943 24l7.37-10.38-7.372 4.35zM12.056 0L4.69 12.223l7.365 4.354 7.365-4.35L12.056 0z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div style="font-size:0.85rem; font-weight:700; color:#0a1628; line-height:1.2;">Cryptocurrency</div>
+                    <div style="font-size:0.68rem; color:#6b7280;">Bitcoin, Ethereum, USDT — we will send wallet address after confirmation</div>
+                  </div>
+                </div>
+              </label>
+
+            </div>
+
+            <!-- Payment security note -->
+            <div style="margin-top:1rem; padding:0.85rem 1rem; background:#f8fafc; border-radius:8px; border:1px solid #e2e8f0; display:flex; align-items:center; gap:0.6rem;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <p style="font-size:0.78rem; color:#475569; margin:0; line-height:1.5;">
+                <strong style="color:#0a1628;">Secure &amp; Flexible:</strong> We will send you full payment instructions after confirming your order. No automatic charges are made through this form.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div style="background:white; border-radius:14px; border:1px solid #e2e8f0; overflow:hidden; box-shadow:0 1px 6px rgba(0,0,0,0.04);">
+          <div style="background:#f8fafc; padding:1rem 1.5rem; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; gap:0.5rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            <h2 style="font-size:0.95rem; font-weight:700; color:#0a1628; margin:0;">
+              Additional Notes
+              <span style="font-size:0.7rem; font-weight:400; color:#94a3b8; margin-left:0.3rem;">(Optional)</span>
+            </h2>
+          </div>
+          <div style="padding:1.5rem;">
+            <textarea name="notes" class="form-textarea" rows="4"
+                      placeholder="Special delivery instructions, questions about your order, specific configuration requirements...">{{ request.POST.notes }}</textarea>
+          </div>
+        </div>
+
+      </div>
+      <!-- END LEFT COLUMN -->
+
+      <!-- ============ RIGHT: ORDER SUMMARY ============ -->
+      <div class="order-summary-sticky">
+
+        <div style="background:white; border-radius:14px; border:1px solid #e2e8f0; overflow:hidden; margin-bottom:1rem; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
+          <div style="background:#0a1628; padding:1rem 1.5rem;">
+            <h2 style="color:white; font-size:0.95rem; font-weight:700; margin:0;">Order Summary</h2>
+          </div>
+
+          <!-- Items -->
+          <div style="padding:1.25rem; display:flex; flex-direction:column; gap:0.75rem; max-height:320px; overflow-y:auto;">
+            {% for item in cart_items %}
+              <div style="display:flex; gap:0.75rem; align-items:center; padding-bottom:0.75rem; border-bottom:1px solid #f1f5f9;">
+                <div style="width:56px; height:46px; border-radius:7px; overflow:hidden; background:#f1f5f9; flex-shrink:0;">
+                  {% if item.motor.main_image %}
+                    <img src="{{ item.motor.main_image.image.url }}"
+                         alt="{{ item.motor.model_name }}"
+                         style="width:100%; height:100%; object-fit:cover;" />
+                  {% else %}
+                    <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round">
+                        <circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0020 0h-3"/>
+                      </svg>
+                    </div>
+                  {% endif %}
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.78rem; font-weight:700; color:#0a1628; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                    {{ item.motor.brand.name }} {{ item.motor.model_name }}
+                  </div>
+                  <div style="font-size:0.7rem; color:#6b7280; margin-top:0.1rem;">
+                    {{ item.motor.horsepower }}HP &bull; Qty: {{ item.quantity }}
+                  </div>
+                </div>
+                <div style="font-size:0.9rem; font-weight:700; color:#0a1628; white-space:nowrap;">
+                  ${{ item.item_total|floatformat:2 }}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <!-- Totals -->
+          <div style="padding:1.25rem; border-top:2px dashed #e2e8f0;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+              <span style="font-size:0.875rem; color:#6b7280;">Subtotal</span>
+              <span style="font-size:0.875rem; font-weight:600; color:#0a1628;">${{ subtotal|floatformat:2 }}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:1rem;">
+              <span style="font-size:0.875rem; color:#6b7280;">Shipping</span>
+              <span style="font-size:0.8rem; font-weight:600; color:#059669;">Confirmed after order</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.75rem; border-top:2px solid #e2e8f0;">
+              <span style="font-size:1rem; font-weight:800; color:#0a1628;">Total</span>
+              <span style="font-size:1.5rem; font-weight:900; color:#0a1628;">${{ total|floatformat:2 }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit"
+                form="checkout-form"
+                class="btn btn-primary btn-lg"
+                style="width:100%; justify-content:center; gap:0.75rem; padding:1.05rem; font-size:1rem;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Place Order Request
+        </button>
+
+        <p style="text-align:center; font-size:0.72rem; color:#94a3b8; margin-top:0.75rem; line-height:1.5;">
+          No payment is taken now. We will contact you within 24 hours to confirm and arrange payment.
+        </p>
+
+        <!-- Trust row -->
+        <div style="display:flex; justify-content:center; gap:1.25rem; margin-top:1rem; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:0.3rem; font-size:0.72rem; color:#94a3b8;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            Secure &amp; Safe
+          </div>
+          <div style="display:flex; align-items:center; gap:0.3rem; font-size:0.72rem; color:#94a3b8;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Fully Protected
+          </div>
+          <div style="display:flex; align-items:center; gap:0.3rem; font-size:0.72rem; color:#94a3b8;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            No Hidden Fees
+          </div>
+        </div>
+
+      </div>
+      <!-- END RIGHT COLUMN -->
+
+    </div>
+  </form>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Highlight selected payment card
+  document.querySelectorAll('.payment-radio').forEach(function(radio) {
+    // Set initial state
+    if (radio.checked) {
+      radio.closest('label').style.borderColor = '#1d4ed8';
+      radio.closest('label').style.background  = '#eff6ff';
+    }
+
+    radio.addEventListener('change', function() {
+      // Reset all
+      document.querySelectorAll('.payment-card-label').forEach(function(label) {
+        label.style.borderColor = '#e2e8f0';
+        label.style.background  = '';
+      });
+      // Highlight selected
+      if (radio.checked) {
+        radio.closest('label').style.borderColor = '#1d4ed8';
+        radio.closest('label').style.background  = '#eff6ff';
+      }
+    });
+  });
+</script>
+{% endblock %}

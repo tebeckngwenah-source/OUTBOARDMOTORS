@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{% block meta_description %}OutboardMotors and Engines - World's leading specialist in new and used outboard motors. Best selection, expert advice, fast delivery across Europe. 9.8/10 rated.{% endblock %}" />
+  <meta name="keywords" content="{% block meta_keywords %}outboard motors, outboard engines, Yamaha outboard, Honda outboard, Mercury outboard, Suzuki outboard, buy outboard motor, new outboard motor, used outboard motor{% endblock %}" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="{% block og_title %}OutboardMotors and Engines{% endblock %}" />
+  <meta property="og:description" content="World's leading specialist in new and used outboard motors." />
+  <meta property="og:type" content="website" />
+
+  <title>{% block title %}OutboardMotors and Engines | World's #1 Outboard Specialist{% endblock %}</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0a1628',
+            'navy-light': '#112240',
+            'blue-brand': '#1d4ed8',
+            teal: '#0891b2',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+
+  <!-- Favicon -->
+   <link rel="icon" href="{% static 'images/logo.png' %}" type="image/x-icon">
+
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body class="antialiased">
+
+  <!-- ============================================
+       NAVBAR
+       ============================================ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+
+    <!-- Top Bar -->
+    <div class="navbar-topbar">
+      <div class="container">
+        <!-- Social icons in topbar -->
+
+            <!-- Language Switcher -->
+            <div style="display:flex; gap:0.3rem;">
+              <span style="color:white; font-size:0.75rem; font-weight:700; background:rgba(29,78,216,0.5); padding:0.15rem 0.4rem; border-radius:3px; cursor:pointer;">EN</span>
+              <span style="color:rgba(255,255,255,0.5); font-size:0.75rem; font-weight:500; padding:0.15rem 0.4rem; cursor:pointer;">NL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <div class="navbar-main">
+      <div class="container">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+
+          <!-- Logo -->
+          <a href="{% url 'pages:home' %}" class="nav-logo" aria-label="OutboardMotors and Engines Home">
+            <div class="nav-logo-icon">
+              <img src="{% static 'images/logo.png' %}" alt="OutboardMotors and Engines Logo" />
+            </div>
+            <div class="nav-logo-text">
+              <div class="site-name">OutboardMotors</div>
+              <div class="site-name" style="font-size:0.85rem; font-weight:800; color:#06b6d4;">& Engines</div>
+              <div class="site-tagline">World's Biggest Selection</div>
+            </div>
+          </a>
+
+          <!-- Desktop Nav Links -->
+          <ul class="nav-links hide-mobile" style="flex-wrap:nowrap;" role="menubar">
+
+            <!-- All Motors -->
+            <li role="none">
+              <a href="{% url 'motors:motor_list' %}" class="nav-link {% if request.resolver_match.app_name == 'motors' %}active{% endif %}" role="menuitem">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+                All Motors
+              </a>
+            </li>
+
+            <!-- Brands Dropdown -->
+            <li class="dropdown" role="none">
+              <span class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+                Brands
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+              <div class="dropdown-menu" role="menu" aria-label="Brands">
+                <div class="dropdown-header">Official Dealers</div>
+                {% for brand_item in nav_brands %}
+                  <a href="{% url 'motors:motor_list' %}?brand={{ brand_item.slug }}"
+                     class="dropdown-item" role="menuitem">
+                    {% if brand_item.is_official_dealer %}
+                      <span style="color:#f59e0b;">★</span>
+                    {% else %}
+                      <span>⚓</span>
+                    {% endif %}
+                    {{ brand_item.name }}
+                    {% if brand_item.is_official_dealer %}
+                      <span style="font-size:0.65rem; color:#059669; margin-left:auto; font-weight:700;">DEALER</span>
+                    {% endif %}
+                  </a>
+                {% empty %}
+                  <a href="{% url 'motors:motor_list' %}" class="dropdown-item">View All Brands</a>
+                {% endfor %}
+              </div>
+            </li>
+
+            <!-- Steering Dropdown -->
+            <li class="dropdown" role="none">
+              <span class="nav-link" role="menuitem" aria-haspopup="true">
+                Steering
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+              <div class="dropdown-menu" role="menu">
+                <div class="dropdown-header">Steering Type</div>
+                <a href="{% url 'motors:motor_list' %}?steering=tiller" class="dropdown-item" role="menuitem">
+                  🎯 Tiller Handle
+                  <span style="font-size:0.72rem; color:#6b7280; margin-left:auto;">Hand control</span>
+                </a>
+                <a href="{% url 'motors:motor_list' %}?steering=remote" class="dropdown-item" role="menuitem">
+                  🎛️ Remote Control
+                  <span style="font-size:0.72rem; color:#6b7280; margin-left:auto;">Steering wheel</span>
+                </a>
+              </div>
+            </li>
+
+            <!-- Shaft Length Dropdown -->
+            <li class="dropdown" role="none">
+              <span class="nav-link" role="menuitem" aria-haspopup="true">
+                Shaft Length
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+              <div class="dropdown-menu" role="menu">
+                <div class="dropdown-header">Choose Shaft Length</div>
+                <a href="{% url 'motors:motor_list' %}?shaft=short" class="dropdown-item" role="menuitem">
+                  📏 Short — 15" (38cm)
+                </a>
+                <a href="{% url 'motors:motor_list' %}?shaft=long" class="dropdown-item" role="menuitem">
+                  📏 Long — 20" (51cm)
+                </a>
+                <a href="{% url 'motors:motor_list' %}?shaft=extra_long" class="dropdown-item" role="menuitem">
+                  📏 Extra Long — 25" (63cm)
+                </a>
+              </div>
+            </li>
+
+            <!-- Blog -->
+            <li role="none">
+              <a href="{% url 'blog:blog_list' %}" class="nav-link {% if request.resolver_match.app_name == 'blog' %}active{% endif %}" role="menuitem">
+                News & Tips
+              </a>
+            </li>
+
+            <!-- About -->
+            <li role="none">
+              <a href="{% url 'pages:about' %}" class="nav-link" role="menuitem">About Us</a>
+            </li>
+
+          </ul>
+
+          <!-- Right Side: Search + Cart + Contact -->
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+
+            <!-- Search Form -->
+            <form method="GET" action="{% url 'motors:motor_list' %}" class="search-form hide-mobile" role="search">
+              <input type="search" name="q"
+                     class="search-input"
+                     placeholder="Search motors..."
+                     value="{{ request.GET.q }}"
+                     aria-label="Search motors" />
+              <button type="submit" class="search-btn" aria-label="Search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              </button>
+            </form>
+
+            <!-- Cart Icon -->
+            <a href="{% url 'orders:cart' %}" style="position:relative; color:white; padding:0.5rem; border-radius:8px; background:rgba(255,255,255,0.1); transition:background 0.2s;" aria-label="Shopping cart">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+              </svg>
+              {% if cart_count > 0 %}
+                <span class="cart-count-badge">{{ cart_count }}</span>
+              {% endif %}
+            </a>
+
+            <!-- Contact Button -->
+            <a href="{% url 'pages:contact' %}" class="btn btn-primary btn-sm hide-mobile">
+              Contact Us
+            </a>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="mobile-menu-btn hide-desktop" aria-label="Toggle menu">
+              <span class="menu-icon" style="font-size:1.4rem;">☰</span>
+            </button>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu" role="navigation" aria-label="Mobile navigation">
+      <!-- Mobile Search -->
+      <div style="padding: 0.75rem 1.5rem;">
+        <form method="GET" action="{% url 'motors:motor_list' %}">
+          <div class="search-form" style="width:100%;">
+            <input type="search" name="q" class="search-input" style="width:100%;"
+                   placeholder="Search motors..." value="{{ request.GET.q }}" />
+            <button type="submit" class="search-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="mobile-nav-section">Shop Motors</div>
+      <a href="{% url 'motors:motor_list' %}" class="mobile-nav-item">⚓ All Motors</a>
+      <a href="{% url 'motors:motor_list' %}?steering=tiller" class="mobile-nav-item">🎯 Tiller Handle Motors</a>
+      <a href="{% url 'motors:motor_list' %}?steering=remote" class="mobile-nav-item">🎛️ Remote Control Motors</a>
+      <a href="{% url 'motors:motor_list' %}?shaft=short" class="mobile-nav-item">📏 Short Shaft (15")</a>
+      <a href="{% url 'motors:motor_list' %}?shaft=long" class="mobile-nav-item">📏 Long Shaft (20")</a>
+      <a href="{% url 'motors:motor_list' %}?shaft=extra_long" class="mobile-nav-item">📏 Extra Long Shaft (25")</a>
+
+      <div class="mobile-nav-section">Brands</div>
+      {% for brand_item in nav_brands %}
+        <a href="{% url 'motors:motor_list' %}?brand={{ brand_item.slug }}" class="mobile-nav-item">
+          {% if brand_item.is_official_dealer %}★ {% endif %}{{ brand_item.name }}
+        </a>
+      {% endfor %}
+
+      <div class="mobile-nav-section">Company</div>
+      <a href="{% url 'blog:blog_list' %}" class="mobile-nav-item">📰 News & Tips</a>
+      <a href="{% url 'pages:about' %}" class="mobile-nav-item">🏢 About Us</a>
+      <a href="{% url 'pages:faq' %}" class="mobile-nav-item">❓ FAQ</a>
+      <a href="{% url 'pages:contact' %}" class="mobile-nav-item">✉️ Contact Us</a>
+
+      <div style="padding:1rem 1.5rem;">
+        <a href="tel:+237683524844" class="btn btn-primary" style="width:100%; justify-content:center;">
+          📞 Call: +237 683 524 844
+        </a>
+      </div>
+    </div>
+
+  </nav>
+  <!-- END NAVBAR -->
+
+  <!-- Django Messages -->
+  {% if messages %}
+    <div style="position:fixed; top:5rem; right:1rem; z-index:9000; display:flex; flex-direction:column; gap:0.5rem; max-width:350px;">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }}" style="box-shadow:0 4px 20px rgba(0,0,0,0.15); animation:slideInRight 0.3s ease;">
+          {% if message.tags == 'success' %}✅{% elif message.tags == 'error' %}❌{% else %}ℹ️{% endif %}
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Main Content -->
+  <main id="main-content" role="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:3rem; padding-bottom:3rem;">
+
+        <!-- Column 1: Brand -->
+        <div>
+          <div class="nav-logo" style="margin-bottom:1.25rem;">
+            <!-- NAV LOGO ICON - replace the old div -->
+          <div class="nav-logo-icon">
+            <img src="{% static 'images/logo.png' %}" alt="OutboardMotors and Engines Logo" />
+          </div>
+            <div class="nav-logo-text">
+              <div class="site-name">OutboardMotors</div>
+              <div class="site-name" style="font-size:0.85rem; color:#06b6d4;">& Engines</div>
+              <div class="site-tagline">World's Biggest Selection</div>
+            </div>
+          </div>
+          <p style="color:rgba(255,255,255,0.6); font-size:0.875rem; line-height:1.7; margin-bottom:1.5rem;">
+            Your worldwide specialist in new and used outboard motors. Expert advice, best prices, and fast delivery across Europe and beyond.
+          </p>
+          <!-- Rating -->
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.25rem;">
+            <div class="stars">★★★★★</div>
+            <div>
+              <div style="color:white; font-weight:700; font-size:1.1rem;">9.8/10</div>
+              <div style="color:rgba(255,255,255,0.5); font-size:0.7rem;">Based on 500+ reviews</div>
+            </div>
+          </div>
+          <!-- Social Links -->
+          <!-- Footer social links - replace the old social div -->
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+
+            <a href="https://www.tiktok.com/@outboards.motors"
+              target="_blank" rel="noopener noreferrer"
+              class="social-link social-tiktok"
+              aria-label="TikTok" title="TikTok">
+              <svg class="icon-default" width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.8)">
+                <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.84 1.56V6.79a4.85 4.85 0 01-1.07-.1z"/>
+              </svg>
+              <svg class="icon-hover" width="16" height="16" viewBox="0 0 24 24" fill="white">
+                <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.84 1.56V6.79a4.85 4.85 0 01-1.07-.1z"/>
+              </svg>
+            </a>
+
+            <a href="https://www.instagram.com/outb_oardmotors"
+              target="_blank" rel="noopener noreferrer"
+              class="social-link social-instagram"
+              aria-label="Instagram" title="Instagram">
+              <svg class="icon-default" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+              <svg class="icon-hover" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+
+            <a href="https://x.com/outboardsmox2x"
+              target="_blank" rel="noopener noreferrer"
+              class="social-link social-twitter"
+              aria-label="Twitter / X" title="Twitter / X">
+              <svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="rgba(255,255,255,0.8)">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.631L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
+              </svg>
+              <svg class="icon-hover" width="15" height="15" viewBox="0 0 24 24" fill="white">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.631L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
+              </svg>
+            </a>
+
+            <a href="https://wa.me/237683524844"
+              target="_blank" rel="noopener noreferrer"
+              class="social-link social-whatsapp"
+              aria-label="WhatsApp" title="WhatsApp">
+              <svg class="icon-default" width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.8)">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              <svg class="icon-hover" width="16" height="16" viewBox="0 0 24 24" fill="white">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h3 class="footer-title">Quick Links</h3>
+          <nav aria-label="Footer navigation">
+            <a href="{% url 'motors:motor_list' %}" class="footer-link">⚓ All Motors</a>
+            <a href="{% url 'motors:motor_list' %}?condition=new" class="footer-link">✨ New Motors</a>
+            <a href="{% url 'motors:motor_list' %}?condition=used" class="footer-link">🔧 Used Motors</a>
+            <a href="{% url 'motors:motor_list' %}?steering=tiller" class="footer-link">🎯 Tiller Handle Motors</a>
+            <a href="{% url 'motors:motor_list' %}?steering=remote" class="footer-link">🎛️ Remote Control Motors</a>
+            <a href="{% url 'blog:blog_list' %}" class="footer-link">📰 News & Tips</a>
+            <a href="{% url 'pages:faq' %}" class="footer-link">❓ FAQ</a>
+            <a href="{% url 'pages:about' %}" class="footer-link">🏢 About Us</a>
+          </nav>
+        </div>
+
+        <!-- Column 3: Top Brands -->
+        <div>
+          <h3 class="footer-title">Top Brands</h3>
+          <nav aria-label="Brand navigation">
+            {% for brand_item in nav_brands %}
+              <a href="{% url 'motors:motor_list' %}?brand={{ brand_item.slug }}" class="footer-link">
+                {% if brand_item.is_official_dealer %}★ {% endif %}{{ brand_item.name }}
+              </a>
+            {% empty %}
+              <a href="{% url 'motors:motor_list' %}" class="footer-link">★ Yamaha</a>
+              <a href="{% url 'motors:motor_list' %}" class="footer-link">Honda</a>
+              <a href="{% url 'motors:motor_list' %}" class="footer-link">Mercury</a>
+              <a href="{% url 'motors:motor_list' %}" class="footer-link">Suzuki</a>
+              <a href="{% url 'motors:motor_list' %}" class="footer-link">Tohatsu</a>
+              <a href="{% url 'motors:motor_list' %}" class="footer-link">Evinrude</a>
+            {% endfor %}
+          </nav>
+        </div>
+
+        <!-- Column 4: Contact -->
+        <div>
+          <h3 class="footer-title">Contact Us</h3>
+          <div style="display:flex; flex-direction:column; gap:0.75rem;">
+            <div style="display:flex; gap:0.75rem; align-items:flex-start;">
+              <span style="color:#06b6d4; font-size:1rem; margin-top:0.1rem;">📞</span>
+              <div>
+                <div style="color:rgba(255,255,255,0.5); font-size:0.72rem; margin-bottom:0.1rem;">Phone / WhatsApp</div>
+                <a href="tel:+237683524844" style="color:white; font-weight:600; font-size:0.9rem;">+237 683 524 844</a>
+              </div>
+            </div>
+            <div style="display:flex; gap:0.75rem; align-items:flex-start;">
+              <span style="color:#06b6d4; font-size:1rem; margin-top:0.1rem;">✉️</span>
+              <div>
+                <div style="color:rgba(255,255,255,0.5); font-size:0.72rem; margin-bottom:0.1rem;">Email</div>
+                <a href="{% url 'pages:contact' %}" style="color:white; font-size:0.9rem;">Send us a message</a>
+              </div>
+            </div>
+            <div style="display:flex; gap:0.75rem; align-items:flex-start;">
+              <span style="color:#06b6d4; font-size:1rem; margin-top:0.1rem;">⏰</span>
+              <div>
+                <div style="color:rgba(255,255,255,0.5); font-size:0.72rem; margin-bottom:0.1rem;">Business Hours</div>
+                <div style="color:white; font-size:0.875rem; line-height:1.5;">
+                  Mon – Fri: 8:00 – 18:00<br/>
+                  Saturday: 9:00 – 15:00<br/>
+                  <span style="color:#f59e0b;">Sun: Closed</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div style="margin-top:0.5rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <span style="background:rgba(5,150,105,0.2); border:1px solid rgba(5,150,105,0.4); color:#10b981; padding:0.3rem 0.6rem; border-radius:6px; font-size:0.7rem; font-weight:700;">
+                ✅ 6 YR WARRANTY (New)
+              </span>
+              <span style="background:rgba(29,78,216,0.2); border:1px solid rgba(29,78,216,0.4); color:#60a5fa; padding:0.3rem 0.6rem; border-radius:6px; font-size:0.7rem; font-weight:700;">
+                🚚 2-5 Day Delivery
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <p style="color:rgba(255,255,255,0.4); font-size:0.78rem;">
+            © 2024 OutboardMotors and Engines. All rights reserved.
+          </p>
+          <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+            <a href="{% url 'pages:privacy' %}" style="color:rgba(255,255,255,0.4); font-size:0.78rem; transition:color 0.2s;" 
+              onmouseover="this.style.color='rgba(255,255,255,0.8)'" 
+              onmouseout="this.style.color='rgba(255,255,255,0.4)'">Privacy Policy</a>
+            <a href="{% url 'pages:terms' %}" style="color:rgba(255,255,255,0.4); font-size:0.78rem; transition:color 0.2s;"
+              onmouseover="this.style.color='rgba(255,255,255,0.8)'"
+              onmouseout="this.style.color='rgba(255,255,255,0.4)'">Terms & Conditions</a>
+            <a href="{% url 'pages:contact' %}" style="color:rgba(255,255,255,0.4); font-size:0.78rem; transition:color 0.2s;"
+               onmouseover="this.style.color='rgba(255,255,255,0.8)'"
+               onmouseout="this.style.color='rgba(255,255,255,0.4)'">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       FIXED FLOATING BUTTONS
+       ============================================ -->
+
+  <!-- WhatsApp Float Button -->
+  <a href="https://wa.me/237683524844?text=Hello!%20I%20am%20interested%20in%20an%20outboard%20motor."
+     target="_blank"
+     rel="noopener noreferrer"
+     class="whatsapp-float"
+     aria-label="Chat on WhatsApp"
+     title="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="white" width="32" height="32">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+    ↑
+  </button>
+
+  <!-- Main JS -->
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+
+</body>
+</html>

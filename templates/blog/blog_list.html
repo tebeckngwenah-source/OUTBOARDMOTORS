@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}News & Tips | OutboardMotors and Engines{% endblock %}
+
+{% block content %}
+
+<div style="background:linear-gradient(135deg, #0a1628, #1e3a8a); padding:2.5rem 0; border-bottom:3px solid #1d4ed8;">
+  <div class="container">
+    <h1 style="color:white; font-size:2rem; font-weight:800; margin-bottom:0.5rem;">News &amp; Tips</h1>
+    <p style="color:rgba(255,255,255,0.65); font-size:0.95rem;">Expert guides on buying, using and maintaining your outboard motor</p>
+  </div>
+</div>
+
+<div class="container" style="padding-top:2.5rem; padding-bottom:4rem;">
+
+  <!-- Category Filter -->
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2rem;">
+    <a href="{% url 'blog:blog_list' %}"
+       style="padding:0.5rem 1rem; border-radius:20px; font-size:0.82rem; font-weight:600; text-decoration:none; transition:all 0.2s;
+              background:{% if not category %}#1d4ed8{% else %}white{% endif %};
+              color:{% if not category %}white{% else %}#475569{% endif %};
+              border:2px solid {% if not category %}#1d4ed8{% else %}#e2e8f0{% endif %};">
+      All Articles
+    </a>
+    {% for cat_value, cat_label in categories %}
+      <a href="?category={{ cat_value }}"
+         style="padding:0.5rem 1rem; border-radius:20px; font-size:0.82rem; font-weight:600; text-decoration:none; transition:all 0.2s;
+                background:{% if category == cat_value %}#1d4ed8{% else %}white{% endif %};
+                color:{% if category == cat_value %}white{% else %}#475569{% endif %};
+                border:2px solid {% if category == cat_value %}#1d4ed8{% else %}#e2e8f0{% endif %};">
+        {{ cat_label }}
+      </a>
+    {% endfor %}
+  </div>
+
+  {% if posts %}
+    <div class="blog-grid">
+      {% for post in posts %}
+        <article class="blog-card">
+          <div class="blog-card-image">
+            <a href="{{ post.get_absolute_url }}">
+              {% if post.featured_image %}
+                <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" loading="lazy" />
+              {% else %}
+                <div class="no-image-placeholder" style="height:200px;">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+              {% endif %}
+            </a>
+          </div>
+          <div class="blog-card-body">
+            <div style="display:flex; gap:0.75rem; margin-bottom:0.75rem; align-items:center; flex-wrap:wrap;">
+              <span style="background:#dbeafe; color:#1d4ed8; padding:0.2rem 0.6rem; border-radius:4px; font-size:0.7rem; font-weight:700; text-transform:uppercase;">
+                {{ post.get_category_display }}
+              </span>
+              <span style="color:#94a3b8; font-size:0.75rem;">{{ post.read_time_minutes }} min read</span>
+              <span style="color:#94a3b8; font-size:0.75rem; margin-left:auto;">{{ post.created_at|date:"M d, Y" }}</span>
+            </div>
+            <h2 style="font-size:1rem; font-weight:700; color:#0a1628; margin-bottom:0.5rem; line-height:1.35;">
+              <a href="{{ post.get_absolute_url }}" style="color:inherit; transition:color 0.2s;"
+                 onmouseover="this.style.color='#1d4ed8'" onmouseout="this.style.color='inherit'">
+                {{ post.title }}
+              </a>
+            </h2>
+            <p style="color:#64748b; font-size:0.85rem; line-height:1.6; margin-bottom:1rem;">
+              {{ post.excerpt|truncatechars:130 }}
+            </p>
+            <a href="{{ post.get_absolute_url }}"
+               style="display:inline-flex; align-items:center; gap:0.4rem; color:#1d4ed8; font-size:0.82rem; font-weight:600; transition:gap 0.2s;"
+               onmouseover="this.style.gap='0.65rem'" onmouseout="this.style.gap='0.4rem'">
+              Read full article
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div style="text-align:center; padding:5rem 2rem; background:white; border-radius:16px; border:2px dashed #e2e8f0;">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" style="margin:0 auto 1rem;"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <h3 style="color:#0a1628; margin-bottom:0.5rem;">No articles yet</h3>
+      <p style="color:#64748b;">Check back soon for expert tips and guides.</p>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}
